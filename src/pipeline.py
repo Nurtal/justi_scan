@@ -2,13 +2,14 @@
 
 import sys
 
-from src import collect, comparer_infostat, harmonize, inventory, perimetre, validate
+from src import analyze, collect, comparer_infostat, harmonize, inventory, perimetre, validate
 from src.extract import __main__ as extract
 
 
 def main() -> int:
     sys.argv = ["src.collect", "--hors-ligne"]
-    for etape in (collect, inventory, perimetre, comparer_infostat, extract, harmonize, validate):
+    for etape in (collect, inventory, perimetre, comparer_infostat, extract, harmonize, validate,
+                  analyze):
         print(f"\n== {etape.__name__}")
         if code := etape.main():
             return code

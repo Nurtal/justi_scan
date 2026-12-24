@@ -34,3 +34,7 @@
 | 24/12/2026 | `repetition_de` signale un nombre déjà publié dans un autre tableau du même fichier | Éviter les doubles comptes sans supprimer de ligne | Harmonisation, à valider |
 | 24/12/2026 | `victime_age` passe d'`inconnu` à `mineur` quand le libellé publié désigne un mineur | L'extraction n'interprète pas les libellés ; l'harmonisation, si | Harmonisation, à valider |
 | 24/12/2026 | Deux catégories ajoutées : `viol_ou_agression_sexuelle_mineur` et `toutes_infractions` | Regroupement publié par Infostat 205 ; éléments de contexte | Harmonisation, à valider |
+| 24/12/2026 | Analyse lancée avant la relecture du pénaliste, marquée provisoire sur le rapport et chaque figure | Demande explicite ; à relancer après la relecture | Accord explicite |
+| 24/12/2026 | Référence des condamnations : libellés d'âge indéterminé, un par un, sans regroupement | Aucun libellé ne désigne une victime majeure | Analyse, à valider |
+| 24/12/2026 | Délits comparés au tribunal correctionnel (tableau 6A), crimes toutes juridictions (tableau 6) | Écarter les auteurs mineurs quand c'est possible ; trop de valeurs masquées pour les crimes | Analyse, à valider |
+| 24/12/2026 | Seuls calculs : parts et évolutions dans un même fichier ; aucune p-valeur | Comptages administratifs ; ne jamais croiser deux sources | Analyse |
