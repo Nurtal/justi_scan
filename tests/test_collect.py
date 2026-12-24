@@ -55,3 +55,14 @@ def test_source_manuelle_jamais_telechargee(distant, raw):
     lignes, manquants = collect.collecter(source("manuel", url=distant), raw, {})
     assert lignes == {} and len(manquants) == 1
     assert list(raw.iterdir()) == []
+
+
+def test_version_refusee_ni_enregistree_ni_bloquante(raw):
+    (raw / "a.csv").write_bytes(b"perimee")
+    sha = collect.empreinte(raw / "a.csv")
+    refus = source("manuel", sha256_refuse=sha)
+    lignes, manquants = collect.collecter(refus, raw, {"a.csv": {"sha256": sha}})
+    assert lignes == {} and len(manquants) == 1
+    (raw / "a.csv").write_bytes(b"corrigee")
+    lignes, manquants = collect.collecter(refus, raw, {})
+    assert "a.csv" in lignes and not manquants

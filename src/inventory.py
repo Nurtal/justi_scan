@@ -124,7 +124,7 @@ def inventorier_justice(sources) -> None:
                 continue
             for ws in openpyxl.load_workbook(chemin, data_only=True):
                 d = decrire_feuille(ws)
-                cle = (source["id"], ws.title)
+                cle = (source["id"], fichier["nom"], ws.title)
                 feuilles.append(
                     (*cle, ws.dimensions, len(d["lignes"]), d["titre"],
                      " ".join(f"{m}={n}" for m, n in sorted(d["marqueurs"].items())),
@@ -138,10 +138,10 @@ def inventorier_justice(sources) -> None:
                          "oui" if MENTION_MINEUR.search(lib) else "non",
                          get_column_letter(valeurs[0].column), texte(valeurs[0].value))
                     )
-    ecrire("feuilles.csv", ["source_id", "feuille", "dimensions", "nb_lignes", "titre",
+    ecrire("feuilles.csv", ["source_id", "fichier", "feuille", "dimensions", "nb_lignes", "titre",
                             "marqueurs", "notes"], feuilles)
-    ecrire("colonnes.csv", ["source_id", "feuille", "cellule", "entete"], colonnes)
-    ecrire("libelles.csv", ["source_id", "feuille", "cellule", "libelle", "mention_mineur",
+    ecrire("colonnes.csv", ["source_id", "fichier", "feuille", "cellule", "entete"], colonnes)
+    ecrire("libelles.csv", ["source_id", "fichier", "feuille", "cellule", "libelle", "mention_mineur",
                             "premiere_colonne", "premiere_valeur"], libelles)
 
 

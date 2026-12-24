@@ -7,7 +7,7 @@ from src.extract import condamnations, series, ssmsi
 from src.extract.commun import identifiant, ligne, lire_valeur, tableau
 
 donnees_requises = pytest.mark.skipif(
-    not (RAW / condamnations.FICHIER).exists() or not (RAW / ssmsi.VICTIMES).exists(),
+    not all((RAW / f).exists() for f in condamnations.FICHIERS.values()) or not (RAW / ssmsi.VICTIMES).exists(),
     reason="data/raw/ non collecté",
 )
 
@@ -50,7 +50,7 @@ def test_lire_annee(entete, attendu):
 
 @pytest.fixture(scope="module")
 def annuel():
-    return condamnations.extraire()
+    return condamnations.extraire(2024)
 
 
 def valeur(df, ref):
@@ -59,7 +59,7 @@ def valeur(df, ref):
 
 @donnees_requises
 def test_annuel_relu_cellule_par_cellule(annuel):
-    classeur = openpyxl.load_workbook(RAW / condamnations.FICHIER, data_only=True)
+    classeur = openpyxl.load_workbook(RAW / condamnations.FICHIERS[2024], data_only=True)
     for l in annuel.iter_rows(named=True):
         feuille, cellule = l["source_ref"].split("!")
         brut = classeur[feuille][cellule].value
@@ -109,3 +109,31 @@ def test_ssmsi_tranches_somment_aux_mineurs():
 @donnees_requises
 def test_mis_en_cause_n_enonce_jamais_l_age_de_la_victime():
     assert set(ssmsi.extraire_mis_en_cause()["victime_age"]) == {"inconnu"}
+
+
+@donnees_requises
+def test_les_trois_classeurs_ont_le_meme_vocabulaire():
+    """Hors sanction éducative (supprimée après 2022) et amendes complémentaires (dès 2024)."""
+    feuille = pl.col("source_ref").str.extract(r"^(\w+)!")
+    vus = {}
+    for annee in condamnations.FICHIERS:
+        df = condamnations.extraire(annee).with_columns(feuille.alias("feuille"))
+        vus[annee] = set(df.select("feuille", "modalite", "juridiction", "type_condamnation",
+                                   "auteur_tranche_age", "indicateur").unique().rows())
+    propres = {ligne[1] for annee in (2022, 2023) for ligne in vus[annee] ^ vus[2024]}
+    assert propres == {"sanction_educative", "complementaire_amendes"}
+
+
+@donnees_requises
+@pytest.mark.parametrize("annee, ref, libelle, modalite, attendu", [
+    (2022, "6!D19", "Viol sur mineurs de moins de 15 ans", "emprisonnement", 221),
+    (2023, "6!D19", "Viol sur mineurs de moins de 15 ans", "emprisonnement", 243),
+    (2022, "11!H3", "CRIMES", "quantum_ferme_10_ans_et_plus", 30),
+    (2023, "10!B4", "DÉLITS", "emprisonnement", 247474),
+    (2022, "20!B5", "Total", "complementaire_toutes", 370234),
+    (2022, "27!B9", "EMPRISONNEMENT FERME", "emprisonnement_ferme_ou_partie_ferme", 116407),
+])
+def test_cellules_2022_2023(annee, ref, libelle, modalite, attendu):
+    l = valeur(condamnations.extraire(annee), ref)
+    assert (l["annee"], l["modalite"], l["valeur"]) == (annee, modalite, attendu)
+    assert identifiant(l["libelle_source"]) == identifiant(libelle)

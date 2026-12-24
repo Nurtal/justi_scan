@@ -4,7 +4,7 @@
 
 ## 1. Question décisive
 
-**Les tableaux de peines isolent-ils les victimes mineures ? Partiellement, et pour 2024 seulement dans les fichiers disponibles.**
+**Les tableaux de peines isolent-ils les victimes mineures ? Partiellement, de 2022 à 2024.** (2024 seulement au moment de l'audit ; les classeurs 2022 et 2023, déposés ensuite, ont la même structure.)
 
 Suite prévue par `AGENT.md` : analyse limitée aux années et catégories couvertes. Des classeurs annuels antérieurs pourraient étendre la période ; leur existence et leur structure restent à vérifier.
 
@@ -15,11 +15,11 @@ Suite prévue par `AGENT.md` : analyse limitée aux années et catégories couve
 | `ssmsi_caract`, victimes | enregistrement | 2016-2025 | **oui**, par âge | sans objet | complet |
 | `ssmsi_caract`, mis en cause | enregistrement | 2016-2025 | **non** : l'âge est celui du mis en cause | sans objet | complet |
 | `ssmsi_territoires`, régions | enregistrement | 2016-2025 | non | sans objet | complet |
-| `infostat_205` | orientation, peine | 2017-2024 annoncées | oui, selon son titre | à vérifier | **manquant** |
-| `cond_annuel` 2024 | condamnation, peine | 2024 | **partiel** | oui | complet |
+| `infostat_205` | orientation, peine | 2017-2024 annoncées | oui, selon son titre | à vérifier | **version corrigée manquante** |
+| `cond_annuel` | condamnation, peine | 2022-2024, éditions provisoires | **partiel** | oui | complet |
 | `cond_infractions` | condamnation | 29 années, 1990-2023 | non | non | complet |
 | `cond_peines` | peine | 29 années, 1990-2023 | non | oui, toutes infractions | complet |
-| `cond_rapport_2024` | définitions | 2024 | à vérifier | à vérifier | **manquant** |
+| `cond_rapport_2024` | définitions, nomenclature (annexe 3) | 2024 | partiel | non extrait | complet |
 | `natinf` | périmètre | 13 versions, 2022-2026 | selon libellé | sans objet | complet |
 
 L'étape `orientation` n'a aujourd'hui **aucune donnée** : elle dépend entièrement d'`infostat_205`.
@@ -66,6 +66,8 @@ La série longue publie **1 304** « viols » pour 2023 (provisoire, `Feuil1!AD9
 Hausse réelle, périmètre du libellé ou méthode d'estimation : les fichiers ne permettent pas de choisir.
 
 **Recommandation :** ne pas prolonger la série longue avec 2024 tant que le rapport annuel, ou un classeur 2023, n'a pas éclairé ce point.
+
+**Complément du 24/12/2026.** Le classeur 2023 publie lui aussi 1 304 (`1!B16`), sous le même libellé qu'en 2024. L'écart ne vient donc pas d'une différence entre la série longue et les classeurs. Il apparaît entre l'édition 2023 et l'édition 2024, et touche les cinq lignes de viol. Le rapport 2024 ne le commente pas. Il précise que les données provisoires sont robustes pour les structures, mais que leur évolution d'une année sur l'autre est plus délicate à utiliser (page 23), et que 2023 a depuis été révisée (+0,7 % de condamnations, page 7). La cause reste inconnue : ne pas commenter cette évolution comme une hausse établie.
 
 ### 4.2 Groupe de référence « sur majeur »
 Aucun libellé de condamnation ne désigne une victime majeure. `AGENT.md` fixe pourtant ce groupe.
@@ -121,9 +123,9 @@ Les jeux data.gouv.fr sont sous Licence Ouverte 2.0. La licence des fichiers de 
 
 Le site `justice.gouv.fr` a refusé la lecture automatisée (code 400).
 
-1. [`Infostat_Justice_205.pdf`](https://www.justice.gouv.fr/sites/default/files/2025-11/Infostat_Justice_205.pdf) : indispensable. Vérifier que c'est la version corrigée du 11/03/2026.
-2. [Rapport annuel sur les condamnations en 2024](https://www.justice.gouv.fr/sites/default/files/2026-04/Rapport%20annuel%20sur%20les%20condamnations%20en%20France%20en%202024_corr_DP.pdf) : définitions, et peut-être l'explication du point 4.1.
-3. [Classeurs annuels antérieurs](https://www.justice.gouv.fr/condamnations), en priorité 2023.
+1. Infostat 205, **version corrigée du 11/03/2026**, et le **tableur associé à l'étude** (données des figures et liste des 59 codes NATINF), depuis [la page de l'étude](https://www.justice.gouv.fr/documentation/etudes-et-statistiques/viol-agression-sexuelle-mineur-quatre-personnes-mises-cause-dix-sont-mineures). L'édition du 24/11/2025 est refusée par `src/collect.py`.
+
+Reçus le 24/12/2026 : rapport annuel 2024, classeurs 2022 et 2023.
 
 ## 9. Validation
 

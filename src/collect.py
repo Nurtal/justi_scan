@@ -78,6 +78,11 @@ def collecter(sources, raw: Path, connues: dict[str, dict], hors_ligne: bool = F
                 print(f"téléchargement : {fichier['nom']}")
                 telecharger(fichier["url"], chemin, fichier.get("sha1_publie"))
             sha = empreinte(chemin)
+            if sha == fichier.get("sha256_refuse"):
+                # Version connue pour être périmée : ni utilisée, ni enregistrée.
+                manquants.append((source, fichier))
+                lignes.pop(fichier["nom"], None)
+                continue
             ancienne = connues.get(fichier["nom"])
             if ancienne:
                 if ancienne["sha256"] != sha:
@@ -115,6 +120,8 @@ def main() -> int:
             print(f"NON DÉCLARÉ dans sources.yaml : {chemin.name}")
     for source, fichier in manquants:
         print(f"MANQUANT ({source['acces']}) : {fichier['nom']}\n    {fichier['url']}")
+        if "motif_refus" in fichier and (RAW / fichier["nom"]).exists():
+            print(f"    fichier présent mais refusé : {fichier['motif_refus']}")
     return 0
 
 

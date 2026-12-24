@@ -66,3 +66,14 @@ Une ligne relue n'est plus modifiée par le programme. Pour ajouter un code, ajo
 - **Codes abrogés** : la comparaison de 13 listes, de juillet 2022 à octobre 2026, ne montre aucune disparition parmi les codes retenus ou en cas limite. Les codes abrogés avant juillet 2022 ne sont pas visibles. Ils manquent donc pour les condamnations portant sur des faits anciens.
 - **Infostat 205** : la comparaison avec ses 59 codes n'est pas faite, le document n'étant pas encore déposé.
 - **Périmètre NATINF et statistiques** : les libellés publiés regroupent plusieurs codes sans en donner la liste. Le périmètre sert à définir et à comparer, pas à recalculer les effectifs.
+
+## Complément : ce que couvrent les libellés
+
+L'annexe 3 du rapport sur les condamnations en 2024 (pages 37 à 45) détaille les libellés publiés. Elle ne donne pas de codes NATINF, donc aucune correspondance ne devient `exacte`. Quatre points à trancher :
+
+| Libellé publié | L'annexe y range aussi | Question |
+|---|---|---|
+| Viol sur mineurs de moins de 15 ans | « Proxénétisme aggravé : victime mineure » (crime) | Garder ce libellé comme « viol sur mineur » ? |
+| Autres atteintes aux mœurs sur mineurs | « Proxénétisme aggravé : victime mineure », « Excitation de mineurs à la débauche » | Le rattacher à l'exploitation sexuelle ? |
+| Agression sexuelle | « Harcèlement sexuel » | Garder ce libellé dans la référence ? |
+| Viol avec circonstances aggravantes | « Agression sexuelle avec blessure ou lésion », « Proxénétisme aggravé » | Même question |

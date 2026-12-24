@@ -1,8 +1,9 @@
 """Contrôles de la section 8 d'AGENT.md, appliqués aux extractions.
 
 Usage : python -m src.validate
-Écrit docs/controles.md et complète reports/verification_manuelle.csv, sans toucher
-aux lignes déjà remplies. Code de sortie 1 si un écart n'est pas déjà documenté.
+Écrit docs/controles.md. Code de sortie 1 si un écart n'est pas déjà documenté.
+La vérification manuelle de 5 % (tirer_echantillon, completer_feuille, controler_feuille)
+sera branchée sur la base finale, limitée au périmètre : voir docs/decisions.md.
 """
 
 import csv
@@ -23,7 +24,7 @@ from src.extract.commun import SCHEMA, lire_valeur
 RAPPORT = RACINE / "docs" / "controles.md"
 FEUILLE = RACINE / "reports" / "verification_manuelle.csv"
 FICHIERS = {
-    "cond_annuel": condamnations.FICHIER,
+    **{f"cond_annuel_{a}": nom for a, nom in condamnations.FICHIERS.items()},
     "cond_infractions": series.INFRACTIONS,
     "cond_peines": series.PEINES,
     "ssmsi_victimes": ssmsi.VICTIMES,
@@ -32,8 +33,14 @@ FICHIERS = {
 }
 # Écarts présents dans les fichiers publiés : docs/anomalies_sources.md.
 ECARTS_CONNUS = {
-    "cond_annuel 16!B33 : total 98623, somme 98627",
+    "cond_annuel_2024 16!B33 : total 98623, somme 98627",
     "cond_peines 2017 : total 555203, somme 555201",
+    # Deux lignes de même libellé dans le tableau 16.
+    "cond_annuel_2022 16!B215 / 16!B216", "cond_annuel_2022 16!J215 / 16!J216",
+    "cond_annuel_2023 16!B216 / 16!B217", "cond_annuel_2023 16!G216 / 16!G217",
+    "cond_annuel_2023 16!J216 / 16!J217",
+    # Le tableau 6 de 2023 n'a pas de ligne « Terrorisme » : sa ligne « autres » l'inclut.
+    "cond_annuel_2023 11!B28 / 6!D29 / 9!B29",
 }
 VOCABULAIRE = {
     "etape": {"enregistrement", "orientation", "condamnation", "peine"},
@@ -47,7 +54,7 @@ VOCABULAIRE = {
     "indicateur": {"effectif", "duree_moyenne", "duree_moyenne_procedure", "amende_moyenne"},
 }
 ANNEES = {
-    "cond_annuel": {2024},
+    **{f"cond_annuel_{a}": {a} for a in condamnations.FICHIERS},
     "cond_infractions": set(range(1990, 2024)) - {1991, 1992, 1995, 1996, 1997},
     "cond_peines": set(range(1990, 2024)) - {1991, 1992, 1994, 1995, 1996},
     "ssmsi_victimes": set(range(2016, 2026)),
@@ -164,23 +171,57 @@ def comparer(c: Controle, repere: str, total, parts: list) -> None:
         c.ecarts.append(f"{repere} : total {total:.0f}, somme {sum(parts):.0f}")
 
 
-def controler_sous_totaux(tables) -> Controle:
-    c = Controle("Les sous-totaux correspondent aux totaux publiés")
-
-    annuel = tables["cond_annuel"]
+def sommer_annuel(c: Controle, nom: str, annuel: pl.DataFrame) -> None:
     cellules = dict(annuel.select("source_ref", "valeur").iter_rows())
+    libelles = dict(annuel.select("source_ref", "libelle_source").iter_rows())
     for feuille, (total, parts) in COLONNES_SOMMEES.items():
         debut = f"{feuille}!{total}"
         for ref in [r for r in cellules if r.startswith(debut) and r[len(debut):].isdigit()]:
             rang = ref[len(debut):]
-            comparer(c, f"cond_annuel {ref}", cellules[ref],
+            comparer(c, f"{nom} {ref}", cellules[ref],
                      [cellules.get(f"{feuille}!{p}{rang}") for p in parts])
     for feuille in ("1", "6"):  # crimes + délits + contraventions = toutes infractions
+        colonne_b = [r for r in cellules if r.startswith(f"{feuille}!B")]
+        rangs = [r[len(feuille) + 2:] for r in colonne_b if condamnations.lire_nature(libelles[r])]
+        if len(rangs) != 3:
+            raise ValueError(f"{nom}, feuille {feuille} : intertitres de nature {rangs}")
         for ref in [r for r in cellules if r.startswith(f"{feuille}!") and r.endswith("4")]:
             colonne = ref.split("!")[1].rstrip("0123456789")
             if ref == f"{feuille}!{colonne}4":
-                comparer(c, f"cond_annuel {ref}", cellules[ref],
-                         [cellules.get(f"{feuille}!{colonne}{r}") for r in (5, 32, 202)])
+                comparer(c, f"{nom} {ref}", cellules[ref],
+                         [cellules.get(f"{feuille}!{colonne}{r}") for r in rangs])
+
+
+def controler_editions(tables) -> Controle:
+    """2023 : séries longues et classeur annuel sont deux publications de la même édition."""
+    c = Controle("Séries longues et classeur 2023 publient les mêmes nombres")
+    annuel = tables["cond_annuel_2023"]
+    peines = dict(annuel.filter(pl.col("source_ref").str.starts_with("2!B"))
+                  .select("modalite", "valeur").iter_rows())
+    serie = tables["cond_peines"].filter(pl.col("annee") == 2023)
+    paires = [(m, v, peines.get(m)) for m, v in serie.select("modalite", "valeur").iter_rows()]
+    infractions = dict(annuel.filter(pl.col("source_ref").str.starts_with("1!B"))
+                       .select(pl.col("libelle_source").str.to_lowercase(), "valeur").iter_rows())
+    serie = tables["cond_infractions"].filter(pl.col("annee") == 2023)
+    for libelle, publie in (("Toutes infractions (1)", "total"),
+                            ("viols", "viols et autres crimes de nature sexuelle")):
+        paires.append((libelle, serie.filter(pl.col("libelle_source") == libelle)["valeur"].item(),
+                       infractions[publie]))
+    for nom, a, b in paires:
+        if a is None or b is None:
+            c.non_verifiables += 1
+            continue
+        c.verifies += 1
+        if a != b:
+            c.ecarts.append(f"2023 {nom} : série {a:.0f}, classeur {b:.0f}")
+    return c
+
+
+def controler_sous_totaux(tables) -> Controle:
+    c = Controle("Les sous-totaux correspondent aux totaux publiés")
+
+    for annee in condamnations.FICHIERS:
+        sommer_annuel(c, f"cond_annuel_{annee}", tables[f"cond_annuel_{annee}"])
 
     peines = tables["cond_peines"]
     for annee in sorted(set(peines["annee"])):
@@ -297,7 +338,7 @@ def controler_feuille(tables, feuille: list[dict]) -> Controle:
     return c
 
 
-def rediger(controles: list[Controle], manuel: Controle) -> str:
+def rediger(controles: list[Controle]) -> str:
     nombre = lambda n: f"{n:,}".replace(",", " ")
     sortie = ["# Contrôles des extractions", "",
               "Fichier généré par `python -m src.validate`. Ne pas modifier à la main.", "",
@@ -315,14 +356,7 @@ def rediger(controles: list[Controle], manuel: Controle) -> str:
     sortie += ["", "Les écarts connus viennent des fichiers publiés : voir "
                "[anomalies_sources.md](anomalies_sources.md).", "",
                "## Vérification manuelle", "",
-               f"{nombre(manuel.verifies)} valeurs vérifiées sur "
-               f"{nombre(manuel.verifies + manuel.non_verifiables)}, "
-               f"{len(manuel.ecarts)} écart(s).", ""]
-    sortie += [f"- {e}" for e in manuel.ecarts] + ([""] if manuel.ecarts else [])
-    sortie += ["Dans `reports/verification_manuelle.csv`, ouvrir le fichier d'origine à la "
-               "référence indiquée et recopier dans `valeur_lue` ce qui s'y trouve : le nombre, "
-               "le marqueur (`nc`, `<5`…) ou `vide`. La valeur extraite n'est pas affichée, "
-               "pour ne pas influencer la lecture. La comparaison est automatique.", ""]
+               "**Pas encore faite.** L'échantillon de 5 % sera tiré sur la base finale.", ""]
     return "\n".join(sortie)
 
 
@@ -332,29 +366,22 @@ def charger() -> dict[str, pl.DataFrame]:
 
 def controler(tables) -> list[Controle]:
     return [controler_empreintes(), controler_relecture(tables), controler_sous_totaux(tables),
-            controler_concordance(tables), *controler_lignes(tables),
-            controler_doublons(tables), controler_annees(tables)]
+            controler_concordance(tables), controler_editions(tables),
+            *controler_lignes(tables), controler_doublons(tables), controler_annees(tables)]
 
 
 def main() -> int:
     tables = charger()
     controles = controler(tables)
-    feuille = completer_feuille(tirer_echantillon(tables), lire_feuille())
-    FEUILLE.parent.mkdir(exist_ok=True)
-    with FEUILLE.open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, CHAMPS_FEUILLE, lineterminator="\n")
-        w.writeheader()
-        w.writerows(feuille)
-    manuel = controler_feuille(tables, feuille)
-    RAPPORT.write_text(rediger(controles, manuel), encoding="utf-8")
+    RAPPORT.write_text(rediger(controles), encoding="utf-8")
 
-    for c in [*controles, manuel]:
+    for c in controles:
         etat = "ÉCART" if c.inconnus else "ok"
         print(f"{etat:6} {c.nom} : {c.verifies} vérifiés, {c.non_verifiables} non vérifiables, "
               f"{len(c.ecarts)} écart(s)")
         for e in c.inconnus[:20]:
             print(f"         {e}")
-    return int(any(c.inconnus for c in [*controles, manuel]))
+    return int(any(c.inconnus for c in controles))
 
 
 if __name__ == "__main__":

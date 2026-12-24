@@ -17,3 +17,8 @@
 | 24/12/2026 | Tableaux par sexe et nationalité, et tableaux 3, 15 et 19, non extraits | Hors de la question de recherche, ou redondants | Lot C, à valider |
 | 24/12/2026 | Contrôles bloquants, sauf pour les deux écarts présents dans les fichiers publiés | Toute nouvelle erreur doit arrêter le pipeline | Lot C |
 | 24/12/2026 | Échantillon de 5 % tiré par source, sans afficher la valeur extraite | Couvrir chaque source ; ne pas influencer la lecture | Lot C |
+| 24/12/2026 | Classeurs 2022 et 2023 extraits avec les mêmes codes que 2024 ; l'en-tête exact reste dans `colonne_source` | Même structure, orthographe variable | Lot C, à valider |
+| 24/12/2026 | Tranches de quantum 2022 lues comme « quantum ferme » | Le tableau 27 ne le précise pas, mais ses tranches de 1 à 10 ans égalent la somme des tableaux 11 et 12 (ce dernier dit « ferme ») | Lot C, à valider |
+| 24/12/2026 | Âge des condamnés 2022 : définition non précisée | Les tableaux 22, 24 et 27 disent « au moment des faits » en 2023 et 2024, pas en 2022 | Lot C, à valider |
+| 24/12/2026 | Infostat 205 du 24/11/2025 refusé | `AGENT.md` impose la version corrigée | Règle du projet |
+| 24/12/2026 | Vérification manuelle de 5 % reportée à la base finale | Sur les extractions brutes : 4 949 valeurs, en majorité hors périmètre | Accord explicite |

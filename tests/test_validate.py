@@ -36,9 +36,9 @@ def test_seuls_les_ecarts_documentes_subsistent(tables):
 
 @donnees_requises
 @pytest.mark.parametrize("extraction, ref, valeurs, controle", [
-    ("cond_annuel", "6!E19", {"valeur": 182.0}, "controler_relecture"),
-    ("cond_annuel", "6!E19", {"valeur": 182.0}, "controler_sous_totaux"),
-    ("cond_annuel", "6!E19", {"valeur": 182.0}, "controler_concordance"),
+    ("cond_annuel_2024", "6!E19", {"valeur": 182.0}, "controler_relecture"),
+    ("cond_annuel_2024", "6!E19", {"valeur": 182.0}, "controler_sous_totaux"),
+    ("cond_annuel_2024", "6!E19", {"valeur": 182.0}, "controler_concordance"),
     ("cond_infractions", "Feuil1!AD6", {"valeur": 1.0}, "controler_sous_totaux"),
     ("ssmsi_victimes", "VICT!G73", {"valeur": 1.0}, "controler_sous_totaux"),
     ("ssmsi_mis_en_cause", "MEC!G29", {"valeur": 1.0}, "controler_sous_totaux"),
@@ -89,13 +89,13 @@ def test_echantillon_stable_et_suffisant(tables):
 def test_feuille_manuelle(tables, tmp_path):
     def saisie(ref, lu):
         return {c: "" for c in validate.CHAMPS_FEUILLE} | {
-            "extraction": "cond_annuel", "source_ref": ref, "valeur_lue": lu}
+            "extraction": "cond_annuel_2024", "source_ref": ref, "valeur_lue": lu}
 
     feuille = [saisie("1!B4", "559 444"), saisie("13!E136", "24,1"), saisie("6!D20", "nc"),
                saisie("6!E19", "180"), saisie("6!D20", "0"), saisie("1!C4", "")]
     c = validate.controler_feuille(tables, feuille)
     assert (c.verifies, c.non_verifiables) == (5, 1)
-    assert c.ecarts == ["cond_annuel 6!E19 : lu 180", "cond_annuel 6!D20 : lu 0"]
+    assert c.ecarts == ["cond_annuel_2024 6!E19 : lu 180", "cond_annuel_2024 6!D20 : lu 0"]
 
     # Une ligne remplie survit à un nouveau tirage ; une ligne vide suit le tirage.
     garde = validate.completer_feuille([saisie("1!B4", "")], feuille[:2] + feuille[5:])
@@ -103,5 +103,5 @@ def test_feuille_manuelle(tables, tmp_path):
         ("1!B4", "559 444"), ("13!E136", "24,1")]
 
     excel = tmp_path / "f.csv"
-    excel.write_text("﻿extraction;source_ref;valeur_lue\ncond_annuel;13!E136;24,1\n", "utf-8")
+    excel.write_text("﻿extraction;source_ref;valeur_lue\ncond_annuel_2024;13!E136;24,1\n", "utf-8")
     assert validate.lire_feuille(excel)[0]["valeur_lue"] == "24,1"
