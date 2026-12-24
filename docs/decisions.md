@@ -1,0 +1,19 @@
+# Décisions
+
+| Date | Décision | Motif | Origine |
+|---|---|---|---|
+| 24/12/2026 | Analyse limitée aux années et catégories couvertes | Peines avec victime mineure : 2024 seulement, et partiellement | Audit, validé |
+| 24/12/2026 | Référence sexuelle : « majeur » pour l'enregistrement, « âge indéterminé » pour les condamnations | Aucun libellé de condamnation ne désigne une victime majeure | Audit 4.2, option A validée |
+| 24/12/2026 | Violences graves : crimes, et délits avec plus de 8 jours d'incapacité | Fixé avant toute comparaison des peines | Audit 4.3, validé |
+| 24/12/2026 | `nataff` vide | Absente de la liste NATINF ouverte | Audit 4.4, validé |
+| 24/12/2026 | Ajout de `juridiction` et `type_condamnation` | Éviter de faux doublons | Audit, validé |
+| 24/12/2026 | Séries longues non prolongées par 2024 | Écart inexpliqué sur les viols (1 304 en 2023, 1 892 en 2024) | Audit 4.1, validé |
+| 24/12/2026 | `date_debut` et `date_fin` vides | La liste NATINF ne donne pas de dates ; l'apparition entre deux versions est notée dans `justification` | Lot B, à relire |
+| 24/12/2026 | Mineur témoin (« en présence d'un mineur ») : non compté comme victime | Le libellé ne dit pas l'âge de la victime | Lot B, à relire |
+| 24/12/2026 | Aucune correspondance déclarée `exacte` | Aucune table officielle ouverte ne relie les libellés publiés aux NATINF | Lot B, à relire |
+| 24/12/2026 | Extracteurs commencés avant la relecture du pénaliste | Ils copient les valeurs publiées ; aucun rattachement aux catégories n'est fait | Accord explicite |
+| 24/12/2026 | Champs ajoutés aux extractions : `modalite`, `famille_source`, `nature_infraction`, `colonne_source`, `valeur_publiee`, `victime_age`, tranches d'âge | Distinguer les peines, les libellés répétés, et l'âge de la victime de celui de l'auteur | Lot C, validé |
+| 24/12/2026 | Statut `non_precise` pour le SSMSI | Ses métadonnées ne qualifient pas les données de provisoires ou définitives | Lot C, validé |
+| 24/12/2026 | Tableaux par sexe et nationalité, et tableaux 3, 15 et 19, non extraits | Hors de la question de recherche, ou redondants | Lot C, à valider |
+| 24/12/2026 | Contrôles bloquants, sauf pour les deux écarts présents dans les fichiers publiés | Toute nouvelle erreur doit arrêter le pipeline | Lot C |
+| 24/12/2026 | Échantillon de 5 % tiré par source, sans afficher la valeur extraite | Couvrir chaque source ; ne pas influencer la lecture | Lot C |

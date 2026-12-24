@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+# Reconstructibles : voir config/sources.yaml et config/empreintes.csv
+data/raw/
+data/interim/

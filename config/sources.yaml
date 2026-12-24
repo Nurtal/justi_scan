@@ -1,0 +1,137 @@
+# Sources du projet (AGENT.md, section 3).
+# acces: auto = téléchargé par src/collect.py ; manuel = à déposer par un humain dans data/raw/ (règle 7).
+# sha1_publie : champ analysis:checksum de l'API data.gouv.fr (le champ checksum y est périmé pour
+# plusieurs anciennes listes NATINF remplacées après leur dépôt initial).
+# Dates de récupération et empreintes SHA-256 : config/empreintes.csv.
+sources:
+  - id: natinf
+    titre: "Liste des infractions en vigueur de la nomenclature NATINF"
+    page: https://www.data.gouv.fr/datasets/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf
+    licence: "Licence Ouverte 2.0"
+    usage: "Périmètre"
+    acces: auto
+    fichiers:
+      - nom: "liste-natinf-octobre2026.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20261020-161827/liste-natinf-octobre2026.csv"
+        sha1_publie: "41d1541dbc50bc176d4432a7801e626a1f1a25c4"
+      - nom: "liste-natinf-juillet2026.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20260906-143226/liste-natinf-juillet2026.csv"
+        sha1_publie: "10d042309ba85652eacda8fdecfb9b406c934f86"
+      - nom: "liste-natinf-avril2026.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20260605-085729/liste-natinf-avril2026.csv"
+        sha1_publie: "d5178175206ede225215bc340499e704ed43e2e8"
+      - nom: "liste-natinf-janvier-2026.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20260204-162103/liste-natinf-janvier-2026.csv"
+        sha1_publie: "5da4541c09703cc221cd7aec2acd44ad506026c3"
+      - nom: "liste-natinf-juillet-2025.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154525/liste-natinf-juillet-2025.csv"
+        sha1_publie: "0891f1472cc9f0da1530f645f61bcf6e5358ae76"
+      - nom: "liste-natinf-octobre-2024.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154609/liste-natinf-octobre-2024.csv"
+        sha1_publie: "2e182f29016a20ba34f0578bfb5078712058234e"
+      - nom: "liste-natinf-juillet-2024.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154656/liste-natinf-juillet-2024.csv"
+        sha1_publie: "926b15434e788c4dd7832f752b8335a65cdb9803"
+      - nom: "liste-natinf-avril-2024.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154812/liste-natinf-avril-2024.csv"
+        sha1_publie: "f030cc8de2a7fc307480179e54fdccb7b488bc60"
+      - nom: "glossaire-natinf-novembre2023.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20240131-095943/glossaire-natinf-novembre2023.csv"
+        sha1_publie: "e69cdc6b94d81d5a671f5c8cb9e64c00ce8e49c0"
+      - nom: "liste-natinf-janvier-2024.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154851/liste-natinf-janvier-2024.csv"
+        sha1_publie: "fc32a00a6224c586459ec66e6666ba90b254d68a"
+      - nom: "liste-natinf-juillet-2023.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-154934/liste-natinf-juillet-2023.csv"
+        sha1_publie: "d9997d2d857d96106f76d2e178699ed2e6e0121a"
+      - nom: "liste-natinf-avril2023.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-155015/liste-natinf-avril2023.csv"
+        sha1_publie: "f0bf89f0fcb1ac4b2fc44efa92692edf0bfcac25"
+      - nom: "liste-natinf-octobre-2022.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20250912-155059/liste-natinf-octobre-2022.csv"
+        sha1_publie: "c435711845208819fabb2837884297a94fe49ba7"
+      - nom: "glossaire-natinf-avril2022.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20220708-092227/glossaire-natinf-avril2022.csv"
+        sha1_publie: "4ada58044bac696c611a25fc95059c385c21ee76"
+      - nom: "liste-natinf-juillet-2022.csv"
+        url: "https://static.data.gouv.fr/resources/liste-des-infractions-en-vigueur-de-la-nomenclature-natinf/20220708-092033/liste-natinf-juillet-2022.csv"
+        sha1_publie: "ae16ea56f6105f3ff65c4e2c66b39d9d2b88d793"
+  - id: cond_infractions
+    titre: "Condamnations selon l'infraction principale, 1990-2023"
+    page: https://www.justice.gouv.fr/condamnations
+    licence: "à vérifier"
+    usage: "Séries longues"
+    acces: manuel
+    fichiers:
+      - nom: "Stat_condamnations_infractions_1990_2023_vf.xlsx"
+        url: "https://www.justice.gouv.fr/sites/default/files/2025-05/Stat_condamnations_infractions_1990_2023_vf.xlsx"
+        requis_pour: "audit"
+  - id: cond_peines
+    titre: "Condamnations selon les peines, 1990-2023"
+    page: https://www.justice.gouv.fr/condamnations
+    licence: "à vérifier"
+    usage: "Séries longues"
+    acces: manuel
+    fichiers:
+      - nom: "Stat_condamnations_peine_1990_2023_vf.xlsx"
+        url: "https://www.justice.gouv.fr/sites/default/files/2025-05/Stat_condamnations_peine_1990_2023_vf.xlsx"
+        requis_pour: "audit"
+  - id: cond_annuel
+    titre: "Les condamnations en 2024, tableaux statistiques"
+    page: https://www.justice.gouv.fr/condamnations
+    licence: "à vérifier"
+    usage: "Peines, durées, amendes"
+    acces: manuel
+    fichiers:
+      - nom: "Condamnations_en_2024_en_ligne.xlsx"
+        url: "https://www.justice.gouv.fr/sites/default/files/2026-04/Condamnations_en_2024_en_ligne.xlsx"
+        requis_pour: "audit"
+  - id: cond_rapport_2024
+    titre: "Rapport annuel sur les condamnations en 2024 (version corrigée)"
+    page: https://www.justice.gouv.fr/condamnations
+    licence: "à vérifier"
+    usage: "Définitions, annexes"
+    acces: manuel
+    fichiers:
+      - nom: "Rapport annuel sur les condamnations en France en 2024_corr_DP.pdf"
+        url: "https://www.justice.gouv.fr/sites/default/files/2026-04/Rapport%20annuel%20sur%20les%20condamnations%20en%20France%20en%202024_corr_DP.pdf"
+        requis_pour: "lot B : définitions"
+  - id: infostat_205
+    titre: "Infostat Justice 205 : viol et agression sexuelle sur mineur, 2017-2024 (version corrigée du 11/03/2026)"
+    page: https://www.justice.gouv.fr/condamnations
+    licence: "à vérifier"
+    usage: "Orientations, peines, délais"
+    acces: manuel
+    fichiers:
+      - nom: "Infostat_Justice_205.pdf"
+        url: "https://www.justice.gouv.fr/sites/default/files/2025-11/Infostat_Justice_205.pdf"
+        requis_pour: "lots B et C : 59 codes NATINF, orientations"
+  - id: ssmsi_caract
+    titre: "Principales caractéristiques des victimes enregistrées et des mis en cause pour des infractions élucidées par la police et la gendarmerie nationales"
+    page: https://www.data.gouv.fr/datasets/principales-caracteristiques-des-victimes-enregistrees-et-des-mis-en-cause-pour-des-infractions-elucidees-par-la-police-et-la-gendarmerie-nationales
+    licence: "Licence Ouverte 2.0"
+    usage: "Enregistrement"
+    acces: auto
+    fichiers:
+      - nom: "donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx"
+        url: "https://static.data.gouv.fr/resources/principales-caracteristiques-des-victimes-enregistrees-et-des-mis-en-cause-pour-des-infractions-elucidees-par-la-police-et-la-gendarmerie-nationales/20260129-160110/donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx"
+        sha1_publie: "e6497e3ee71e8022bb88698771b9ae96534b27cc"
+      - nom: "donnee-nat-caract-mec-data.gouv-2025-produit-le-29012026.xlsx"
+        url: "https://static.data.gouv.fr/resources/principales-caracteristiques-des-victimes-enregistrees-et-des-mis-en-cause-pour-des-infractions-elucidees-par-la-police-et-la-gendarmerie-nationales/20260129-160126/donnee-nat-caract-mec-data.gouv-2025-produit-le-29012026.xlsx"
+        sha1_publie: "a9d718a224802874f5d074ac1e78fc713b3a8e33"
+      - nom: "metadonnees-victimes-mec-caract-ssmsi-29012026.pdf"
+        url: "https://static.data.gouv.fr/resources/principales-caracteristiques-des-victimes-enregistrees-et-des-mis-en-cause-pour-des-infractions-elucidees-par-la-police-et-la-gendarmerie-nationales/20260129-113555/metadonnees-victimes-mec-caract-ssmsi-29012026.pdf"
+        sha1_publie: "d9e895c6564967e159625f0091d5adeb1d2418b4"
+  - id: ssmsi_territoires
+    titre: "Bases statistiques communale, départementale et régionale de la délinquance enregistrée par la police et la gendarmerie nationales"
+    page: https://www.data.gouv.fr/datasets/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales
+    licence: "Licence Ouverte 2.0"
+    usage: "Contexte (base régionale seulement)"
+    acces: auto
+    fichiers:
+      - nom: "fichier-metadonnees-data-gouv-geographie-delinquance-juillet2026.pdf"
+        url: "https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260709-120136/fichier-metadonnees-data-gouv-geographie-delinquance-juillet2026.pdf"
+        sha1_publie: "287b5105a136d0f1a08302a80ec87bcad6ef0257"
+      - nom: "donnee-reg-data.gouv-2025-geographie2026-produit-le2026-06-25.csv"
+        url: "https://static.data.gouv.fr/resources/bases-statistiques-communale-departementale-et-regionale-de-la-delinquance-enregistree-par-la-police-et-la-gendarmerie-nationales/20260709-120055/donnee-reg-data.gouv-2025-geographie2026-produit-le2026-06-25.csv"
+        sha1_publie: "28d2bc5a7b271bec4e7bb3f3d352e25e62ae3eae"
