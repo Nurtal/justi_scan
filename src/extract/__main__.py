@@ -3,10 +3,9 @@
 import sys
 from functools import partial
 
-from src.collect import RACINE
 from src.extract import condamnations, infostat, series, ssmsi
+from src.extract.fichiers import SORTIE
 
-SORTIE = RACINE / "data" / "interim" / "extractions"
 EXTRACTEURS = {
     **{f"cond_annuel_{annee}": partial(condamnations.extraire, annee)
        for annee in condamnations.FICHIERS},

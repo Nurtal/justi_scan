@@ -1,4 +1,4 @@
-# Contrôles des extractions
+# Contrôles
 
 Fichier généré par `python -m src.validate`. Ne pas modifier à la main.
 
@@ -16,6 +16,7 @@ Fichier généré par `python -m src.validate`. Ne pas modifier à la main.
 | Vocabulaire du modèle respecté, aucun indicateur calculé | 98 988 | 0 | 0 | 0 |
 | Aucun doublon sur la clé | 98 988 | 0 | 0 | 0 |
 | Aucune année absente de la source n'est remplie, aucune ne manque | 100 | 0 | 0 | 0 |
+| Base harmonisée : valeurs identiques aux extractions, catégories cohérentes | 8 129 | 0 | 0 | 0 |
 
 « Non vérifiable » : le total ou une composante est masqué ou absent. Rien n'est déduit par différence.
 
@@ -35,4 +36,4 @@ Les écarts connus viennent des fichiers publiés : voir [anomalies_sources.md](
 
 ## Vérification manuelle
 
-**Pas encore faite.** L'échantillon de 5 % sera tiré sur la base finale.
+**Pas encore faite.** L'échantillon de 5 % sera tiré sur la base harmonisée, une fois les rattachements validés.

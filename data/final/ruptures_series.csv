@@ -1,0 +1,15 @@
+source_id,debut,fin,type,description,reference
+cond_infractions;cond_peines,1994,1994,amnistie,1994 est touchée par l'amnistie de 1995 (année absente de la série des peines),cond_infractions Feuil1!A34
+cond_infractions;cond_peines,2016,2019,champ,"Condamnations des tribunaux de police non disponibles (le rapport 2024 écrit aussi « de 2016 à 2021 », page 23)",cond_infractions Feuil1!A32
+cond_infractions;cond_peines,2018,,champ,Champ sans les collectivités d'outre-mer à partir de 2018,cond_infractions Feuil1!A36
+cond_peines,2020,,nomenclature,"24 mars 2020 : fin de la contrainte pénale, début de la détention à domicile comme peine",cond_peines Nature_peine_principale!A:A
+cond_annuel;cond_infractions;cond_peines,2022,2024,statut,Données provisoires ou semi-définitives ; 22 % des condamnations 2024 sont estimées,cond_rapport_2024 page 23
+cond_annuel,2023,,libelle,« VIOLS » (2022) devient « VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE »,cond_annuel 1!A16
+cond_annuel,2023,,nomenclature,La sanction éducative n'est plus publiée séparément,cond_annuel 2022 2!A24
+cond_annuel,2023,,definition,L'âge des condamnés est dit « au moment des faits » ; 2022 ne le précise pas,cond_annuel 22!A1
+cond_annuel,2024,,inexpliquee,"Condamnations pour viol : 1 304 dans l'édition 2023, 1 892 dans l'édition 2024. Cause inconnue : ne pas commenter comme une hausse",cond_annuel 1!B16
+infostat_205,2021,,enregistrement,Affaires de faible gravité sans auteur identifié saisies progressivement dans Cassiopée,infostat_205 PDF page 3
+infostat_205,2024,2024,statut,Orientations 2024 provisoires,infostat_205 PDF page 3
+*,2018,,reforme,"Loi n° 2018-703 du 3 août 2018, en vigueur le 6 août 2018",infostat_205 PDF page 9
+*,2021,,reforme,Loi n° 2021-478 du 21 avril 2021 : définition du viol et de l'agression sexuelle sur mineur élargie,infostat_205 PDF page 9
+*,2025,,reforme,Loi du 6 novembre 2025 modifiant la définition du viol et des agressions sexuelles,infostat_205 PDF page 9

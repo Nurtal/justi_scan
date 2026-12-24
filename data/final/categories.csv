@@ -1,0 +1,24 @@
+categorie_id,libelle,groupe,victime_mineure
+viol_mineur,"Viol, victime mineure",etude,oui
+agression_sexuelle_mineur,"Agression sexuelle, victime mineure",etude,oui
+atteinte_sexuelle_mineur,"Atteinte sexuelle, victime mineure",etude,oui
+atteinte_ou_agression_sexuelle_mineur,"Atteinte ou agression sexuelle non distinguées, victime mineure",etude,oui
+pedopornographie,Images à caractère pornographique de mineur,etude,oui
+corruption_mineur,Corruption de mineur,etude,oui
+sollicitation_mineur,"Propositions, incitations et sollicitations sexuelles, victime mineure",etude,oui
+proxenetisme_mineur,"Proxénétisme, victime mineure",etude,oui
+recours_prostitution_mineur,Recours à la prostitution de mineur,etude,oui
+autres_moeurs_mineur,"Autres atteintes aux mœurs sur mineur, contenu non détaillé par la source",etude,oui
+violences_sexuelles_mineur,"Ensemble des violences sexuelles enregistrées, victime mineure",etude,oui
+viol,"Viol, âge de la victime indéterminé",reference_sexuelle,indetermine
+agression_sexuelle,"Agression sexuelle, âge de la victime indéterminé",reference_sexuelle,indetermine
+viol_majeur,"Viol, victime majeure",reference_sexuelle,non
+violences_sexuelles_majeur,"Ensemble des violences sexuelles enregistrées, victime majeure",reference_sexuelle,non
+violences_mineur_crime,"Violences criminelles, victime mineure",reference_violences,oui
+violences_mineur_itt_sup_8j,"Violences avec plus de 8 jours d'incapacité, victime mineure",reference_violences,oui
+viol_toutes_victimes,"Viol, toutes victimes",contexte,indetermine
+violences_sexuelles_toutes_victimes,"Ensemble des violences sexuelles enregistrées, toutes victimes",contexte,indetermine
+proxenetisme,"Proxénétisme, âge de la victime indéterminé",contexte,indetermine
+violences_physiques_mineur,"Ensemble des violences physiques enregistrées, victime mineure",contexte,oui
+viol_ou_agression_sexuelle_mineur,"Viol ou agression sexuelle réunis par la source, victime mineure",etude,oui
+toutes_infractions,"Toutes infractions, ou total publié",contexte,indetermine

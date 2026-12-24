@@ -1,4 +1,4 @@
-"""Contrôles de la section 8 d'AGENT.md, appliqués aux extractions.
+"""Contrôles de la section 8 d'AGENT.md, appliqués aux extractions et à la base harmonisée.
 
 Usage : python -m src.validate
 Écrit docs/controles.md. Code de sortie 1 si un écart n'est pas déjà documenté.
@@ -18,22 +18,14 @@ import openpyxl
 import polars as pl
 
 from src.collect import RACINE, RAW, empreinte, lire_empreintes
-from src.extract import condamnations, infostat, series, ssmsi
-from src.extract.__main__ import EXTRACTEURS, SORTIE
+from src.extract import condamnations
 from src.extract.commun import SCHEMA, lire_valeur
+from src.extract.fichiers import FICHIERS, charger
 from src.extract.ods import lire_ods
 
+FAITS = RACINE / "data" / "final" / "faits.parquet"
 RAPPORT = RACINE / "docs" / "controles.md"
 FEUILLE = RACINE / "reports" / "verification_manuelle.csv"
-FICHIERS = {
-    **{f"cond_annuel_{a}": nom for a, nom in condamnations.FICHIERS.items()},
-    "cond_infractions": series.INFRACTIONS,
-    "cond_peines": series.PEINES,
-    "infostat_205": infostat.FICHIER,
-    "ssmsi_victimes": ssmsi.VICTIMES,
-    "ssmsi_mis_en_cause": ssmsi.MIS_EN_CAUSE,
-    "ssmsi_regions": ssmsi.REGIONS,
-}
 # Écarts présents dans les fichiers publiés : docs/anomalies_sources.md.
 ECARTS_CONNUS = {
     "cond_annuel_2024 16!B33 : total 98623, somme 98627",
@@ -383,9 +375,41 @@ def controler_feuille(tables, feuille: list[dict]) -> Controle:
     return c
 
 
+def controler_faits(faits: pl.DataFrame, tables, categories: list[dict]) -> Controle:
+    """Base harmonisée : mêmes nombres que les extractions, rattachements cohérents."""
+    c = Controle("Base harmonisée : valeurs identiques aux extractions, catégories cohérentes")
+    origine = {(FICHIERS[e], ref): (v, m) for e, df in tables.items() for ref, v, m in
+               df.select("source_ref", "valeur", "motif_absence").iter_rows()}
+    connues = {l["categorie_id"]: l["victime_mineure"] for l in categories}
+    permis = {"oui": {"mineur"}, "non": {"majeur"}}
+    vus = {}
+    for l in faits.iter_rows(named=True):
+        c.verifies += 1
+        cle = (l["fichier"], l["source_ref"])
+        repere = f"faits {l['fichier']} {l['source_ref']}"
+        if origine.get(cle, "absente") != (l["valeur"], l["motif_absence"]):
+            c.ecarts.append(f"{repere} : valeur différente de l'extraction")
+        if cle in vus:
+            c.ecarts.append(f"{repere} : en double")
+        vus[cle] = l
+        mineure = connues.get(l["categorie_id"])
+        if mineure is None:
+            c.ecarts.append(f"{repere} : catégorie inconnue")
+        elif l["victime_age"] not in permis.get(mineure, {l["victime_age"]}):
+            c.ecarts.append(f"{repere} : âge de la victime contraire à la catégorie")
+    for (fichier, ref), l in vus.items():
+        if l["repetition_de"] is None:
+            continue
+        premiere = vus.get((fichier, l["repetition_de"]))
+        if premiere is None or premiere["repetition_de"] is not None or (
+                l["valeur"] is not None and l["valeur"] != premiere["valeur"]):
+            c.ecarts.append(f"faits {fichier} {ref} : répétition incohérente")
+    return c
+
+
 def rediger(controles: list[Controle]) -> str:
     nombre = lambda n: f"{n:,}".replace(",", " ")
-    sortie = ["# Contrôles des extractions", "",
+    sortie = ["# Contrôles", "",
               "Fichier généré par `python -m src.validate`. Ne pas modifier à la main.", "",
               "| Contrôle | Vérifiés | Non vérifiables | Écarts connus | Écarts nouveaux |",
               "|---|---:|---:|---:|---:|"]
@@ -401,12 +425,9 @@ def rediger(controles: list[Controle]) -> str:
     sortie += ["", "Les écarts connus viennent des fichiers publiés : voir "
                "[anomalies_sources.md](anomalies_sources.md).", "",
                "## Vérification manuelle", "",
-               "**Pas encore faite.** L'échantillon de 5 % sera tiré sur la base finale.", ""]
+               "**Pas encore faite.** L'échantillon de 5 % sera tiré sur la base harmonisée, "
+               "une fois les rattachements validés.", ""]
     return "\n".join(sortie)
-
-
-def charger() -> dict[str, pl.DataFrame]:
-    return {nom: pl.read_parquet(SORTIE / f"{nom}.parquet") for nom in EXTRACTEURS}
 
 
 def controler(tables) -> list[Controle]:
@@ -418,6 +439,9 @@ def controler(tables) -> list[Controle]:
 def main() -> int:
     tables = charger()
     controles = controler(tables)
+    with (RACINE / "config" / "categories.csv").open(encoding="utf-8", newline="") as f:
+        categories = list(csv.DictReader(f))
+    controles.append(controler_faits(pl.read_parquet(FAITS), tables, categories))
     RAPPORT.write_text(rediger(controles), encoding="utf-8")
 
     for c in controles:

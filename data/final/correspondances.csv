@@ -1,0 +1,43 @@
+source_id,source_ref,nature_source,famille_source,libelle_source,majorite_source,categorie_id,qualite_correspondance,justification,statut_validation
+cond_annuel,1!A19,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,Viol sur mineurs de moins de 15 ans,,viol_mineur,partielle,ne couvre pas les victimes de 15 à 17 ans,a_valider
+cond_annuel,1!A16,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,,viol_toutes_victimes,partielle,« autres crimes de nature sexuelle » non détaillés,a_valider
+cond_annuel,1!A17,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,Viol commis par plusieurs personnes,,viol,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A18,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,Viol avec circonstances aggravantes,,viol,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A20,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,Viol par ascendant ou personne ayant autorité,,viol,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A21,,VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE,Viol simple et autres,,viol,partielle,âge de la victime non énoncé ; peut inclure des mineurs ; « autres » non détaillés,a_valider
+cond_annuel,1!A134,,ATTEINTES AUX MOEURS,Atteinte sexuelle sur mineur sans circonstance aggravante,,atteinte_sexuelle_mineur,partielle,les atteintes aggravées sont publiées avec les agressions (A135),a_valider
+cond_annuel,1!A135,,ATTEINTES AUX MOEURS,Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes,,atteinte_ou_agression_sexuelle_mineur,partielle,deux infractions distinctes réunies par la source,a_valider
+cond_annuel,1!A136,,ATTEINTES AUX MOEURS,Autres atteintes aux moeurs sur mineurs,,autres_moeurs_mineur,partielle,contenu non détaillé ; l'exploitation sexuelle peut s'y trouver,a_valider
+cond_annuel,1!A132,,ATTEINTES AUX MOEURS,Agression sexuelle,,agression_sexuelle,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A133,,ATTEINTES AUX MOEURS,Agression sexuelle avec circonstances aggravantes,,agression_sexuelle,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A137,,ATTEINTES AUX MOEURS,Agression sexuelle par ascendant ou personne ayant autorité,,agression_sexuelle,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A130,,ATTEINTES AUX MOEURS,Proxénétisme,,proxenetisme,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A131,,ATTEINTES AUX MOEURS,Proxénétisme aggravé,,proxenetisme,partielle,âge de la victime non énoncé ; peut inclure des mineurs,a_valider
+cond_annuel,1!A129,,ATTEINTES AUX MOEURS,Exhibition sexuelle,,,aucune,hors de la section 4,a_valider
+cond_annuel,1!A14,,COUPS ET VIOLENCES VOLONTAIRES,CVV - Envers mineurs,,violences_mineur_crime,partielle,"les autres lignes criminelles, dont « mort non intentionnelle », peuvent viser des mineurs",a_valider
+cond_annuel,1!A110,,COUPS ET VIOLENCES VOLONTAIRES,CVV envers mineur de moins de 15 ans avec incapacité > 8j,,violences_mineur_itt_sup_8j,partielle,ne couvre pas les victimes de 15 à 17 ans,a_valider
+cond_annuel,1!A109,,COUPS ET VIOLENCES VOLONTAIRES,CVV envers mineur de moins de 15 ans avec incapacité <= 8j,,,aucune,hors de la définition retenue des violences graves,a_valider
+cond_annuel,1!A111,,COUPS ET VIOLENCES VOLONTAIRES,Autres violences envers mineurs,,,aucune,gravité non précisée,a_valider
+cond_annuel,1!A9,,HOMICIDES VOLONTAIRES,Meurtre sur mineur de moins de 15 ans,,,aucune,"homicide : famille distincte, voir cas limites",a_valider
+cond_infractions,Feuil1!A9,,Atteintes à la personne,viols,,viol_toutes_victimes,partielle,périmètre à rapprocher de 1!A16 : écart inexpliqué entre 2023 et 2024,a_valider
+ssmsi_caract,VICT!A:A,,,Viols et tentatives de viols,Mineur,viol_mineur,partielle,"nomenclature NFI, tentatives incluses ; qualification policière avant requalification éventuelle",a_valider
+ssmsi_caract,VICT!A:A,,,Viols et tentatives de viols,Majeur,viol_majeur,partielle,"nomenclature NFI, tentatives incluses ; qualification policière avant requalification éventuelle",a_valider
+ssmsi_caract,VICT!A:A,,,Violences sexuelles,Mineur,violences_sexuelles_mineur,partielle,NFI 03 et 08.B2 : contenu détaillé absent des métadonnées ; inclut les viols,a_valider
+ssmsi_caract,VICT!A:A,,,Violences sexuelles,Majeur,violences_sexuelles_majeur,partielle,NFI 03 et 08.B2 : contenu détaillé absent des métadonnées ; inclut les viols,a_valider
+ssmsi_caract,VICT!A:A,,,Violences physiques,Mineur,violences_physiques_mineur,partielle,"sans seuil de gravité : contexte, pas groupe de référence",a_valider
+ssmsi_caract,MEC!A:A,,,Viols et tentatives de viols,*,viol_toutes_victimes,partielle,`majorite` décrit le mis en cause ; âge de la victime absent,a_valider
+ssmsi_caract,MEC!A:A,,,Violences sexuelles,*,violences_sexuelles_toutes_victimes,partielle,`majorite` décrit le mis en cause ; âge de la victime absent,a_valider
+ssmsi_territoires,REG!indicateur,,,Violences sexuelles,,violences_sexuelles_toutes_victimes,partielle,âge de la victime absent,a_valider
+cond_annuel,2022:1!A16,crime,VIOLS,VIOLS,,viol_toutes_victimes,partielle,variante de « VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE » dans le classeur 2022 ; mêmes cinq lignes de détail,a_valider
+cond_annuel,2022:7!A15,crime,VIOLS ET ATTENTATS A LA PUDEUR,VIOLS ET ATTENTATS A LA PUDEUR,,viol_toutes_victimes,partielle,variante de « VIOLS ET AUTRES CRIMES DE NATURE SEXUELLE » dans le classeur 2022 (tableau 7),a_valider
+cond_annuel,1!A4,aucune,,TOUTES INFRACTIONS,,toutes_infractions,partielle,infraction principale ; hors tableaux limités aux crimes,a_valider
+cond_annuel,6!A4,aucune,,Total,,toutes_infractions,partielle,même ligne que « TOUTES INFRACTIONS » ; hors tableaux limités aux crimes,a_valider
+cond_annuel,1!A128,,,ATTEINTES AUX MOEURS,,,aucune,"famille entière : mêle victimes mineures et majeures, exhibition et proxénétisme",a_valider
+cond_annuel,1!A138,,ATTEINTES AUX MOEURS,Autres atteintes aux moeurs,,,aucune,"contenu non détaillé, victime non énoncée",a_valider
+cond_infractions,Feuil1!A5,,,Toutes infractions (1),,toutes_infractions,partielle,infraction principale,a_valider
+cond_peines,Nature_peine_principale!A:A,,,*,,toutes_infractions,partielle,la source ne ventile pas par infraction,a_valider
+infostat_205,F1!A7,,,Viol sur mineur,,viol_mineur,partielle,défini par la liste de codes NATINF de l'étude ; notre périmètre n'en contient que 16 sur 28,a_valider
+infostat_205,F1!A5,,,Agression sexuelle sur mineur,,agression_sexuelle_mineur,partielle,défini par la liste de codes NATINF de l'étude ; notre périmètre n'en contient que 13 sur 31,a_valider
+infostat_205,F3!A1,,,Viol ou agression sexuelle sur mineur,,viol_ou_agression_sexuelle_mineur,partielle,les deux infractions réunies par la source,a_valider
+ssmsi_caract,VICT!A:A,,,Viols et tentatives de viols,Ensemble,viol_toutes_victimes,partielle,"nomenclature NFI, tentatives incluses",a_valider
+ssmsi_caract,VICT!A:A,,,Violences sexuelles,Ensemble,violences_sexuelles_toutes_victimes,partielle,NFI 03 et 08.B2 ; inclut les viols,a_valider

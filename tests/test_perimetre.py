@@ -71,6 +71,6 @@ def test_correspondances_coherentes():
 def test_libelles_des_correspondances_existent_dans_la_source():
     wb = openpyxl.load_workbook(ANNUEL, data_only=True)
     for l in lire("correspondances.csv"):
-        if l["source_id"] == "cond_annuel":
+        if l["source_id"] == "cond_annuel" and not l["source_ref"].startswith("2022:"):
             feuille, cellule = l["source_ref"].split("!")
             assert " ".join(wb[feuille][cellule].value.split()) == l["libelle_source"]

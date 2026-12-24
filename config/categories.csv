@@ -20,3 +20,5 @@ viol_toutes_victimes,"Viol, toutes victimes",contexte,indetermine
 violences_sexuelles_toutes_victimes,"Ensemble des violences sexuelles enregistrées, toutes victimes",contexte,indetermine
 proxenetisme,"Proxénétisme, âge de la victime indéterminé",contexte,indetermine
 violences_physiques_mineur,"Ensemble des violences physiques enregistrées, victime mineure",contexte,oui
+viol_ou_agression_sexuelle_mineur,"Viol ou agression sexuelle réunis par la source, victime mineure",etude,oui
+toutes_infractions,"Toutes infractions, ou total publié",contexte,indetermine

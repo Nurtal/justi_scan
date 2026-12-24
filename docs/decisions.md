@@ -28,3 +28,9 @@
 | 24/12/2026 | Champ d'Infostat 205 : France hors collectivités d'outre-mer | Encadré 1 de l'étude ; `AGENT.md` indiquait « France métropolitaine » | Lot C, validé |
 | 24/12/2026 | Période contenant une année provisoire : statut `provisoire` | Encadré 1 : orientations 2024 et condamnations 2023 provisoires | Lot C, à valider |
 | 24/12/2026 | Périmètre inchangé après comparaison aux 59 codes | La décision revient au pénaliste | Lot B |
+| 24/12/2026 | Harmonisation commencée avant la relecture du pénaliste, en provisoire | Tout reste `a_valider` ; aucune analyse n'en est tirée | Accord explicite |
+| 24/12/2026 | `faits` ne garde que les libellés rattachés à une catégorie ; le reste demeure dans les extractions | 8 129 valeurs utiles sur 98 988 | Harmonisation, à valider |
+| 24/12/2026 | Aucune somme entre libellés d'une même catégorie | Des composantes sont masquées ; une somme serait un chiffre non publié | Harmonisation |
+| 24/12/2026 | `repetition_de` signale un nombre déjà publié dans un autre tableau du même fichier | Éviter les doubles comptes sans supprimer de ligne | Harmonisation, à valider |
+| 24/12/2026 | `victime_age` passe d'`inconnu` à `mineur` quand le libellé publié désigne un mineur | L'extraction n'interprète pas les libellés ; l'harmonisation, si | Harmonisation, à valider |
+| 24/12/2026 | Deux catégories ajoutées : `viol_ou_agression_sexuelle_mineur` et `toutes_infractions` | Regroupement publié par Infostat 205 ; éléments de contexte | Harmonisation, à valider |
