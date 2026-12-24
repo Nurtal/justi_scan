@@ -11,15 +11,17 @@ import hashlib
 import math
 import sys
 from dataclasses import dataclass, field
+from functools import cache
 from pathlib import Path
 
 import openpyxl
 import polars as pl
 
 from src.collect import RACINE, RAW, empreinte, lire_empreintes
-from src.extract import condamnations, series, ssmsi
+from src.extract import condamnations, infostat, series, ssmsi
 from src.extract.__main__ import EXTRACTEURS, SORTIE
 from src.extract.commun import SCHEMA, lire_valeur
+from src.extract.ods import lire_ods
 
 RAPPORT = RACINE / "docs" / "controles.md"
 FEUILLE = RACINE / "reports" / "verification_manuelle.csv"
@@ -27,6 +29,7 @@ FICHIERS = {
     **{f"cond_annuel_{a}": nom for a, nom in condamnations.FICHIERS.items()},
     "cond_infractions": series.INFRACTIONS,
     "cond_peines": series.PEINES,
+    "infostat_205": infostat.FICHIER,
     "ssmsi_victimes": ssmsi.VICTIMES,
     "ssmsi_mis_en_cause": ssmsi.MIS_EN_CAUSE,
     "ssmsi_regions": ssmsi.REGIONS,
@@ -35,6 +38,8 @@ FICHIERS = {
 ECARTS_CONNUS = {
     "cond_annuel_2024 16!B33 : total 98623, somme 98627",
     "cond_peines 2017 : total 555203, somme 555201",
+    # Fraction publiée dans une colonne de pourcentages (1 condamnation sur 2 677).
+    "infostat_205 F7!E10 : part 0.0004, recalculée 0.0374",
     # Deux lignes de même libellé dans le tableau 16.
     "cond_annuel_2022 16!B215 / 16!B216", "cond_annuel_2022 16!J215 / 16!J216",
     "cond_annuel_2023 16!B216 / 16!B217", "cond_annuel_2023 16!G216 / 16!G217",
@@ -51,17 +56,22 @@ VOCABULAIRE = {
     "statut": {"definitif", "semi_definitif", "provisoire", "non_precise"},
     "unite_mesure": {"nombre", "pourcent", "mois", "euro"},
     # Indicateurs publiés tels quels ; aucun n'est calculé par le projet.
-    "indicateur": {"effectif", "duree_moyenne", "duree_moyenne_procedure", "amende_moyenne"},
+    "indicateur": {"effectif", "effectif_arrondi", "duree_moyenne", "duree_mediane",
+                   "duree_moyenne_procedure", "amende_moyenne", "part_des_mis_en_cause",
+                   "part_des_poursuivables", "part_des_non_poursuivables",
+                   "part_des_reponses_penales", "part_des_poursuites", "part_des_condamnations",
+                   "part_des_condamnations_hors_dispense"},
 }
 ANNEES = {
     **{f"cond_annuel_{a}": {a} for a in condamnations.FICHIERS},
     "cond_infractions": set(range(1990, 2024)) - {1991, 1992, 1995, 1996, 1997},
     "cond_peines": set(range(1990, 2024)) - {1991, 1992, 1994, 1995, 1996},
+    "infostat_205": {None, *range(2017, 2025)},  # None : valeurs cumulées, voir `periode`
     "ssmsi_victimes": set(range(2016, 2026)),
     "ssmsi_mis_en_cause": set(range(2016, 2026)),
     "ssmsi_regions": set(range(2016, 2026)),
 }
-CLE = ["source_id", "source_ref", "annee", "libelle_source", "auteur_age", "auteur_tranche_age",
+CLE = ["source_id", "source_ref", "annee", "periode", "libelle_source", "auteur_age", "auteur_tranche_age",
        "victime_age", "victime_tranche_age", "indicateur", "juridiction", "type_condamnation",
        "modalite"]
 # Feuille du classeur 2024 -> colonne du total, colonnes qui le composent.
@@ -157,7 +167,7 @@ def controler_annees(tables) -> Controle:
     c = Controle("Aucune année absente de la source n'est remplie, aucune ne manque")
     for extraction, df in tables.items():
         c.verifies += len(ANNEES[extraction])
-        c.ecarts += [f"{extraction} {a}" for a in sorted(set(df["annee"]) ^ ANNEES[extraction])]
+        c.ecarts += [f"{extraction} {a}" for a in sorted(set(df["annee"]) ^ ANNEES[extraction], key=str)]
     return c
 
 
@@ -190,6 +200,35 @@ def sommer_annuel(c: Controle, nom: str, annuel: pl.DataFrame) -> None:
             if ref == f"{feuille}!{colonne}4":
                 comparer(c, f"{nom} {ref}", cellules[ref],
                          [cellules.get(f"{feuille}!{colonne}{r}") for r in rangs])
+
+
+def sommer_infostat(c: Controle, df: pl.DataFrame) -> None:
+    """Totaux des effectifs non arrondis, et parts recalculées dans la même figure."""
+    v = dict(df.select("source_ref", "valeur").iter_rows())
+    sommes = [(f"F3!{x}4", [f"F3!{x}5", f"F3!{x}6"]) for x in "CDE"]
+    sommes += [(f"F3!{x}6", [f"F3!{x}7", f"F3!{x}8"]) for x in "CDE"]
+    sommes += [(f"F3!{x}8", [f"F3!{x}9", f"F3!{x}10"]) for x in "CDE"]
+    sommes += [(f"F3!E{r}", [f"F3!C{r}", f"F3!D{r}"]) for r in range(4, 11)]
+    sommes += [(f"F4!{x}7", [f"F4!{x}5", f"F4!{x}6"]) for x in "BCDEFGHI"]
+    sommes += [(f"F6!D{r}", [f"F6!B{r}", f"F6!C{r}"]) for r in range(4, 12)]
+    sommes += [(f"F6!{x}11", [f"F6!{x}{r}" for r in range(4, 11)]) for x in "BCD"]
+    sommes += [(f"F7!D{r}", [f"F7!B{r}", f"F7!C{r}"]) for r in range(5, 12)]
+    sommes += [(f"F7!{x}11", [f"F7!{x}{r}" for r in range(5, 11)]) for x in "BCD"]
+    sommes += [(f"F9!B{r}", [f"F9!C{r}", f"F9!D{r}"]) for r in range(5, 9)]
+    sommes += [(f"F9!{x}5", [f"F9!{x}{r}" for r in range(6, 9)]) for x in "BCD"]
+    for total, parts in sommes:
+        comparer(c, f"infostat_205 {total}", v[total], [v[p] for p in parts])
+    parts = [(f"F7!{p}{r}", f"F7!{n}{r}", f"F7!{n}11") for p, n in zip("EFG", "BCD")
+             for r in range(5, 11)]
+    parts += [(f"F9!{p}{r}", f"F9!{n}{r}", f"F9!{n}5") for p, n in zip("EF", "CD")
+              for r in range(6, 9)]
+    parts += [(f"F3!{p}{r}", f"F3!{n}{r}", f"F3!{n}{base}") for p, n in zip("FG", "CD")
+              for r, base in ((7, 6), (8, 6), (9, 8), (10, 8))]
+    for part, numerateur, denominateur in parts:
+        c.verifies += 1
+        calcul = 100 * v[numerateur] / v[denominateur]
+        if not math.isclose(v[part], calcul, abs_tol=1e-4):
+            c.ecarts.append(f"infostat_205 {part} : part {v[part]:.4f}, recalculée {calcul:.4f}")
 
 
 def controler_editions(tables) -> Controle:
@@ -239,6 +278,8 @@ def controler_sous_totaux(tables) -> Controle:
         comparer(c, f"cond_infractions {annee}", lignes.filter(est_total)["valeur"].item(),
                  lignes.filter(~est_total)["valeur"].to_list())
 
+    sommer_infostat(c, tables["infostat_205"])
+
     for extraction, personne in (("ssmsi_victimes", "victime"), ("ssmsi_mis_en_cause", "auteur")):
         age, tranche = f"{personne}_age", f"{personne}_tranche_age"
         for (annee, libelle), df in sorted(
@@ -254,6 +295,7 @@ def controler_sous_totaux(tables) -> Controle:
     return c
 
 
+@cache
 def lire_cellules(extraction: str, raw: Path = RAW) -> dict[str, object]:
     """Toutes les cellules du fichier d'origine, adressées comme `source_ref`."""
     chemin = raw / FICHIERS[extraction]
@@ -261,6 +303,9 @@ def lire_cellules(extraction: str, raw: Path = RAW) -> dict[str, object]:
         with chemin.open(encoding="utf-8-sig", newline="") as f:
             return {f"REG!ligne {n}": int(l["nombre"]) if l["nombre"].isdigit() else l["nombre"]
                     for n, l in enumerate(csv.DictReader(f, delimiter=";"), start=2)}
+    if chemin.suffix == ".ods":
+        return {f"{feuille}!{ref}": v for feuille, cellules in lire_ods(chemin).items()
+                for ref, v in cellules.items()}
     classeur = openpyxl.load_workbook(chemin, data_only=True)
     return {f"{ws.title}!{cellule.coordinate}": cellule.value
             for ws in classeur for rangee in ws.iter_rows() for cellule in rangee}

@@ -13,7 +13,10 @@ Les valeurs sont conservées telles que publiées. Aucune n'est corrigée.
 | `cond_annuel` 2022 | `16!A215:A216` | Deux lignes portent le même libellé, avec des valeurs différentes | Les deux sont conservées, distinguées par leur cellule |
 | `cond_annuel` 2023 | `16!A216:A217` | Même défaut | Même traitement |
 | `cond_annuel` 2023 | tableau 6, ligne 29 | Pas de ligne « Terrorisme », présente dans les autres tableaux : « Autres atteintes à la sûreté publique » y vaut 5, contre 0 en `9!B29` et `11!B28` | Valeurs conservées, écart signalé |
-| `infostat_205` | page 7, édition du 24/11/2025 | « 78 % […] contre 72 % en 2017, soit une baisse de 7 % » : contradictoire | Édition refusée, version corrigée attendue |
+| `infostat_205` | page 7, édition du 24/11/2025 | Phrase contradictoire sur la part des 13-15 ans | Édition écartée ; la version corrigée est utilisée |
+| `infostat_205` | `F7!E10` | 0,00037 publié dans une colonne de pourcentages ; 1 condamnation sur 2 677 donne 0,037 % | Valeur conservée, écart signalé ; **ne pas la citer** |
+| `infostat_205` | figures 2, 5 et 8 | Effectifs arrondis à la centaine : 39 000 + 69 000 majeurs, contre 107 998 en figure 3 | Indicateur distinct, `effectif_arrondi` |
+| `infostat_205` | figure 8 | « Ensemble » ne compte que les mineurs dont l'âge précis est connu | Ne pas comparer aux mineurs de la figure 3 |
 
 ## Secret statistique
 

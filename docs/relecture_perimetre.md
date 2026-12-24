@@ -77,3 +77,20 @@ L'annexe 3 du rapport sur les condamnations en 2024 (pages 37 à 45) détaille l
 | Autres atteintes aux mœurs sur mineurs | « Proxénétisme aggravé : victime mineure », « Excitation de mineurs à la débauche » | Le rattacher à l'exploitation sexuelle ? |
 | Agression sexuelle | « Harcèlement sexuel » | Garder ce libellé dans la référence ? |
 | Viol avec circonstances aggravantes | « Agression sexuelle avec blessure ou lésion », « Proxénétisme aggravé » | Même question |
+
+## Complément : comparaison aux 59 codes du ministère
+
+L'étude Infostat Justice n° 205 publie la liste des codes NATINF qui définissent « viol » et « agression sexuelle » sur mineur. Détail : `config/comparaison_infostat_205.csv`. Le périmètre n'a pas été modifié.
+
+| Résultat | Codes |
+|---|---|
+| Retenus par le projet, avec le même classement | 29, soit tous nos codes de ces deux catégories |
+| Absents des listes NATINF ouvertes (juillet 2022 à octobre 2026) | 27 |
+| Classés en cas limite par le projet | 2 : 26989 et 26990, instigation non suivie d'effet |
+| Classé en référence par le projet | 1 : 20557, viol avec plusieurs circonstances aggravantes |
+
+Questions :
+1. **Ajouter les 27 codes absents des listes ouvertes ?** Recommandation : oui, comme codes anciens. Les données 2017-2024 les contiennent.
+2. **Retenir 26989 et 26990 ?** Recommandation : oui, pour rester comparable à l'étude.
+3. **Où classer 20557 ?** Son libellé ne mentionne pas de mineur, mais l'étude le compte comme viol sur mineur. S'il change de groupe, le groupe de référence change aussi.
+4. **27538** (agression sexuelle avec torture ou acte de barbarie), **5052** et **5056** (attentat à la pudeur avec violence) : l'étude les range parmi les viols. Suivre ce choix ?

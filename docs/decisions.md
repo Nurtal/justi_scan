@@ -20,5 +20,11 @@
 | 24/12/2026 | Classeurs 2022 et 2023 extraits avec les mêmes codes que 2024 ; l'en-tête exact reste dans `colonne_source` | Même structure, orthographe variable | Lot C, à valider |
 | 24/12/2026 | Tranches de quantum 2022 lues comme « quantum ferme » | Le tableau 27 ne le précise pas, mais ses tranches de 1 à 10 ans égalent la somme des tableaux 11 et 12 (ce dernier dit « ferme ») | Lot C, à valider |
 | 24/12/2026 | Âge des condamnés 2022 : définition non précisée | Les tableaux 22, 24 et 27 disent « au moment des faits » en 2023 et 2024, pas en 2022 | Lot C, à valider |
-| 24/12/2026 | Infostat 205 du 24/11/2025 refusé | `AGENT.md` impose la version corrigée | Règle du projet |
+| 24/12/2026 | Infostat 205 : version corrigée utilisée, édition du 24/11/2025 écartée | `AGENT.md` impose la version corrigée | Règle du projet |
 | 24/12/2026 | Vérification manuelle de 5 % reportée à la base finale | Sur les extractions brutes : 4 949 valeurs, en majorité hors périmètre | Accord explicite |
+| 24/12/2026 | Infostat 205 extrait du tableur associé, pas du PDF | Valeurs exactes ; le PDF sert aux définitions | Lot C |
+| 24/12/2026 | Nouveau champ `periode` (« 2017-2024 »), avec `annee` nulle | La plupart des figures cumulent plusieurs années | Lot C, validé |
+| 24/12/2026 | Une part porte son dénominateur dans son nom (`part_des_poursuivables`...) | Les figures enchaînent des bases différentes | Lot C, validé |
+| 24/12/2026 | Champ d'Infostat 205 : France hors collectivités d'outre-mer | Encadré 1 de l'étude ; `AGENT.md` indiquait « France métropolitaine » | Lot C, validé |
+| 24/12/2026 | Période contenant une année provisoire : statut `provisoire` | Encadré 1 : orientations 2024 et condamnations 2023 provisoires | Lot C, à valider |
+| 24/12/2026 | Périmètre inchangé après comparaison aux 59 codes | La décision revient au pénaliste | Lot B |

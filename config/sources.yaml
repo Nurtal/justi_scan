@@ -109,11 +109,13 @@ sources:
     usage: "Orientations, peines, délais"
     acces: manuel
     fichiers:
-      - nom: "Infostat_Justice_205.pdf"
+      # L'édition initiale, Infostat_Justice_205.pdf (24/11/2025), n'est pas utilisée.
+      - nom: "Infostat_Justice_205_corr.pdf"
         url: "https://www.justice.gouv.fr/documentation/etudes-et-statistiques/viol-agression-sexuelle-mineur-quatre-personnes-mises-cause-dix-sont-mineures"
-        sha256_refuse: "cc3d2a87a32195d04068f8066c6e45e98ffd15f623efeb3240cb882775f9b205"
-        motif_refus: "édition du 24/11/2025, antérieure à la correction du 11/03/2026 (page 7)"
-        requis_pour: "lots B et C : 59 codes NATINF, orientations"
+        requis_pour: "définitions et méthode"
+      - nom: "Figures_Infostat_Justice_205.ods"
+        url: "https://www.justice.gouv.fr/documentation/etudes-et-statistiques/viol-agression-sexuelle-mineur-quatre-personnes-mises-cause-dix-sont-mineures"
+        requis_pour: "données des figures, 59 codes NATINF"
   - id: ssmsi_caract
     titre: "Principales caractéristiques des victimes enregistrées et des mis en cause pour des infractions élucidées par la police et la gendarmerie nationales"
     page: https://www.data.gouv.fr/datasets/principales-caracteristiques-des-victimes-enregistrees-et-des-mis-en-cause-pour-des-infractions-elucidees-par-la-police-et-la-gendarmerie-nationales

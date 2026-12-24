@@ -42,6 +42,9 @@ def test_seuls_les_ecarts_documentes_subsistent(tables):
     ("cond_infractions", "Feuil1!AD6", {"valeur": 1.0}, "controler_sous_totaux"),
     ("ssmsi_victimes", "VICT!G73", {"valeur": 1.0}, "controler_sous_totaux"),
     ("ssmsi_mis_en_cause", "MEC!G29", {"valeur": 1.0}, "controler_sous_totaux"),
+    ("infostat_205", "F6!C10", {"valeur": 490.0}, "controler_sous_totaux"),
+    ("infostat_205", "F7!E5", {"valeur": 95.0}, "controler_sous_totaux"),
+    ("infostat_205", "F11!B6", {"valeur": 145.0}, "controler_relecture"),
     ("ssmsi_regions", "REG!ligne 2", {"annee": 2015}, "controler_annees"),
     ("ssmsi_regions", "REG!ligne 2", {"source_ref": "REG!ligne 3"}, "controler_relecture"),
 ])

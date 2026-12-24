@@ -4,7 +4,7 @@
 
 ## 1. Question décisive
 
-**Les tableaux de peines isolent-ils les victimes mineures ? Partiellement, de 2022 à 2024.** (2024 seulement au moment de l'audit ; les classeurs 2022 et 2023, déposés ensuite, ont la même structure.)
+**Les tableaux de peines isolent-ils les victimes mineures ? Partiellement, de 2022 à 2024.** (2024 seulement au moment de l'audit ; les classeurs 2022 et 2023, déposés ensuite, ont la même structure.) Infostat 205 les isole entièrement, mais en cumulant 2017-2023 pour les peines.
 
 Suite prévue par `AGENT.md` : analyse limitée aux années et catégories couvertes. Des classeurs annuels antérieurs pourraient étendre la période ; leur existence et leur structure restent à vérifier.
 
@@ -15,14 +15,14 @@ Suite prévue par `AGENT.md` : analyse limitée aux années et catégories couve
 | `ssmsi_caract`, victimes | enregistrement | 2016-2025 | **oui**, par âge | sans objet | complet |
 | `ssmsi_caract`, mis en cause | enregistrement | 2016-2025 | **non** : l'âge est celui du mis en cause | sans objet | complet |
 | `ssmsi_territoires`, régions | enregistrement | 2016-2025 | non | sans objet | complet |
-| `infostat_205` | orientation, peine | 2017-2024 annoncées | oui, selon son titre | à vérifier | **version corrigée manquante** |
+| `infostat_205` | orientation, condamnation, peine | orientations 2017-2024, condamnations 2017-2023 | **oui, toutes** | oui, cumulées ; quanta **médians** | complet |
 | `cond_annuel` | condamnation, peine | 2022-2024, éditions provisoires | **partiel** | oui | complet |
 | `cond_infractions` | condamnation | 29 années, 1990-2023 | non | non | complet |
 | `cond_peines` | peine | 29 années, 1990-2023 | non | oui, toutes infractions | complet |
 | `cond_rapport_2024` | définitions, nomenclature (annexe 3) | 2024 | partiel | non extrait | complet |
 | `natinf` | périmètre | 13 versions, 2022-2026 | selon libellé | sans objet | complet |
 
-L'étape `orientation` n'a aujourd'hui **aucune donnée** : elle dépend entièrement d'`infostat_205`.
+L'étape `orientation` repose uniquement sur `infostat_205`.
 
 ## 3. Ce que le classeur 2024 permet
 
@@ -123,9 +123,7 @@ Les jeux data.gouv.fr sont sous Licence Ouverte 2.0. La licence des fichiers de 
 
 Le site `justice.gouv.fr` a refusé la lecture automatisée (code 400).
 
-1. Infostat 205, **version corrigée du 11/03/2026**, et le **tableur associé à l'étude** (données des figures et liste des 59 codes NATINF), depuis [la page de l'étude](https://www.justice.gouv.fr/documentation/etudes-et-statistiques/viol-agression-sexuelle-mineur-quatre-personnes-mises-cause-dix-sont-mineures). L'édition du 24/11/2025 est refusée par `src/collect.py`.
-
-Reçus le 24/12/2026 : rapport annuel 2024, classeurs 2022 et 2023.
+Plus rien n'est attendu. Reçus le 24/12/2026 : rapport annuel 2024, classeurs 2022 et 2023, Infostat 205 corrigé et son tableur.
 
 ## 9. Validation
 

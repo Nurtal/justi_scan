@@ -44,7 +44,7 @@ Construire une base ouverte, documentée et reproductible qui rassemble et harmo
 - Années absentes des séries longues (vérifié) : 1991, 1992 et 1995 à 1997 pour les infractions ; 1991, 1992 et 1994 à 1996 pour les peines.
 - Les condamnations 2024 sont provisoires, avec environ 22 % de valeurs estimées.
 - L'infraction principale est la plus grave : les infractions secondaires sont masquées.
-- `infostat_205` s'appuie sur 59 codes NATINF, en France métropolitaine. Une correction a été publiée le 11/03/2026 : utiliser la version corrigée.
+- `infostat_205` s'appuie sur 59 codes NATINF, en France hors collectivités d'outre-mer. Une correction a été publiée le 11/03/2026 : utiliser la version corrigée.
 - Les cours d'assises ne figurent pas dans Cassiopée : leurs condamnations viennent du Casier judiciaire.
 - La liste NATINF ne couvre que les infractions en vigueur. Les codes abrogés sont à documenter à part.
 
@@ -80,7 +80,8 @@ Table principale `faits`, au format long, une ligne par valeur publiée :
 |---|---|
 | `source_id` | Identifiant de la section 3 |
 | `source_ref` | Feuille et cellule, ou page et tableau |
-| `annee` | Année de référence |
+| `annee` | Année de référence ; nulle si la valeur cumule plusieurs années |
+| `periode` | Années cumulées, ex. `2017-2024` ; nulle si `annee` est renseignée |
 | `etape` | `enregistrement`, `orientation`, `condamnation`, `peine` |
 | `unite_compte` | `victime`, `mis_en_cause`, `condamnation`, `infraction`, `peine` |
 | `nature_infraction` | `crime`, `delit`, `contravention_5e` ; nul si non précisé |
@@ -92,7 +93,7 @@ Table principale `faits`, au format long, une ligne par valeur publiée :
 | `auteur_age`, `auteur_tranche_age` | `majeur`, `mineur`, `ensemble`, `inconnu` ; tranche publiée, si elle existe |
 | `victime_age`, `victime_tranche_age` | Mêmes valeurs. Ne jamais déduire l'âge de la victime de celui de l'auteur |
 | `modalite` | Peine, quantum ou mesure publié, ou `toutes` |
-| `indicateur` | Ex. `effectif`, `part_ferme`, `part_sursis_total`, `duree_mediane`, `duree_moyenne`, `amende_moyenne` |
+| `indicateur` | Ex. `effectif`, `effectif_arrondi`, `duree_mediane`, `duree_moyenne`, `amende_moyenne`. Une part nomme son dénominateur : `part_des_poursuivables`, `part_des_condamnations` |
 | `valeur`, `unite_mesure` | Valeur et unité (`nombre`, `pourcent`, `mois`, `euro`) |
 | `valeur_publiee` | Contenu brut de la cellule, marqueur compris (`nc`, `<5`) |
 | `juridiction` | Type de juridiction publié, ou `toutes` |
@@ -162,7 +163,7 @@ Rapport, dictionnaire et `docs/lacunes.md` : ce qui manque, pourquoi, et quelle 
 
 - Les sous-totaux correspondent aux totaux publiés, aux arrondis près.
 - Les parts sont comprises entre 0 et 100, les effectifs sont positifs.
-- Aucun doublon sur la clé source, `source_ref`, année, catégorie, âge de l'auteur, âge de la victime, indicateur, juridiction, type de condamnation, modalité.
+- Aucun doublon sur la clé source, `source_ref`, année, période, catégorie, âge de l'auteur, âge de la victime, indicateur, juridiction, type de condamnation, modalité.
 - Chaque ligne a une `source_ref` et une `unite_compte`.
 - Aucune année absente n'est remplie.
 - Aucun indicateur ne combine deux sources au numérateur et au dénominateur.

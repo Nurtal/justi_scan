@@ -9,6 +9,7 @@ SCHEMA = {
     "source_id": pl.String,
     "source_ref": pl.String,          # feuille!cellule, ou fichier!ligne pour un CSV
     "annee": pl.Int32,
+    "periode": pl.String,             # « 2017-2024 » si la valeur cumule des années ; annee est nulle
     "etape": pl.String,
     "unite_compte": pl.String,
     "nature_infraction": pl.String,   # crime, delit, contravention_5e ; nul si non précisé
@@ -32,6 +33,8 @@ SCHEMA = {
 }
 
 DEFAUTS = {
+    "annee": None,
+    "periode": None,
     "nature_infraction": None,
     "famille_source": None,
     "colonne_source": None,
