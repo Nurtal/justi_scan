@@ -38,3 +38,5 @@
 | 24/12/2026 | Référence des condamnations : libellés d'âge indéterminé, un par un, sans regroupement | Aucun libellé ne désigne une victime majeure | Analyse, à valider |
 | 24/12/2026 | Délits comparés au tribunal correctionnel (tableau 6A), crimes toutes juridictions (tableau 6) | Écarter les auteurs mineurs quand c'est possible ; trop de valeurs masquées pour les crimes | Analyse, à valider |
 | 24/12/2026 | Seuls calculs : parts et évolutions dans un même fichier ; aucune p-valeur | Comptages administratifs ; ne jamais croiser deux sources | Analyse |
+| 25/12/2026 | Déductions classées en établi, probable ou impossible, dans un document séparé du rapport | Demande de l'utilisateur ; ne pas mêler indices et résultats | Analyse, à valider |
+| 25/12/2026 | Somme de tranches d'âge permise seulement si toutes sont publiées | Une tranche masquée ne doit pas pouvoir être retrouvée | Analyse |

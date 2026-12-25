@@ -1,0 +1,91 @@
+usage,valeur,calcul,fichier,source_ref
+"part des moins de 10 ans parmi les victimes mineures, 2025",33.0668,part : 100 × somme des premiers / dernier,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19619 ; VICT!G19625 ; VICT!G19613
+"part des moins de 15 ans parmi les victimes mineures, 2025",72.4841,part : 100 × somme des premiers / dernier,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19619 ; VICT!G19625 ; VICT!G19631 ; VICT!G19613
+"victimes par année d'âge, 0 à 4 ans, 2025",1768.6,publié / 5,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19619
+"victimes par année d'âge, 5 à 9 ans, 2025",3268.6,publié / 5,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19625
+"victimes par année d'âge, 10 à 14 ans, 2025",6004.6,publié / 5,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19631
+"victimes par année d'âge, 15 à 17 ans, 2025",6986.0,publié / 3,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19637
+"victimes par année d'âge, 18 à 19 ans, 2025",4207.5,publié / 2,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19643
+"victimes par année d'âge, 20 à 24 ans, 2025",2741.2,publié / 5,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19649
+"victimes par année d'âge, 25 à 29 ans, 2025",1780.2,publié / 5,donnee-nat-caract-victimes-data.gouv-2025-produit-le-29012026.xlsx,VICT!G19655
+"condamnés de moins de 18 ans, Viol sur mineurs de moins de 15 ans, 2024",32.0,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!C19 ; 22!D19 ; 22!E19 ; 22!B19
+"condamnés de moins de 18 ans, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",30.7046,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!C136 ; 22!D136 ; 22!E136 ; 22!B136
+"condamnés de moins de 18 ans, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",31.5126,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!C135 ; 22!D135 ; 22!E135 ; 22!B135
+"condamnés de moins de 18 ans, Atteinte sexuelle sur mineur sans circonstance aggravante, 2023",0.0,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!C135 ; 22!D135 ; 22!E135 ; 22!B135
+"condamnés de moins de 18 ans, Total, 2023",5.464,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!C4 ; 22!D4 ; 22!E4 ; 22!B4
+"condamnés de moins de 18 ans, Total, 2024",5.3047,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!C4 ; 22!D4 ; 22!E4 ; 22!B4
+"condamnés de 40 ans et plus, Viol sur mineurs de moins de 15 ans, 2023",23.0337,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!J19 ; 22!K19 ; 22!B19
+"condamnés de 40 ans et plus, Viol sur mineurs de moins de 15 ans, 2024",22.4516,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!J19 ; 22!K19 ; 22!B19
+"condamnés de 40 ans et plus, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",35.9488,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!J136 ; 22!K136 ; 22!B136
+"condamnés de 40 ans et plus, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",35.084,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!J135 ; 22!K135 ; 22!B135
+"condamnés de 40 ans et plus, Atteinte sexuelle sur mineur sans circonstance aggravante, 2023",28.2609,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!J135 ; 22!K135 ; 22!B135
+"condamnés de 40 ans et plus, Autres atteintes aux moeurs sur mineurs, 2023",38.1829,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!J137 ; 22!K137 ; 22!B137
+"condamnés de 40 ans et plus, Autres atteintes aux moeurs sur mineurs, 2024",41.5934,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!J136 ; 22!K136 ; 22!B136
+"condamnés de 40 ans et plus, Total, 2023",26.6987,part : 100 × somme des premiers / dernier,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,22!J4 ; 22!K4 ; 22!B4
+"condamnés de 40 ans et plus, Total, 2024",27.4515,part : 100 × somme des premiers / dernier,Condamnations_en_2024_en_ligne.xlsx,22!J4 ; 22!K4 ; 22!B4
+"mis en cause mineurs, viol ou agression sexuelle sur mineur, %",39.4,publié,Figures_Infostat_Justice_205.ods,F2!B6
+"part des infractions associées, Viol sur mineurs de moins de 15 ans, 2022",18.9983,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!E19 ; 17!B19
+"part des infractions associées, Viol sur mineurs de moins de 15 ans, 2023",28.0323,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!E19 ; 17!B19
+"part des infractions associées, Viol sur mineurs de moins de 15 ans, 2024",34.9286,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,17!E19 ; 17!B19
+"part des condamnations à infractions multiples, Viol sur mineurs de moins de 15 ans, 2022",74.8401,part : 100 × premier / (premier + second),Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!D19 ; 17!C19
+"part des condamnations à infractions multiples, Viol sur mineurs de moins de 15 ans, 2023",78.2772,part : 100 × premier / (premier + second),Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!D19 ; 17!C19
+"part des condamnations à infractions multiples, Viol sur mineurs de moins de 15 ans, 2024",81.4194,part : 100 × premier / (premier + second),Condamnations_en_2024_en_ligne.xlsx,17!D19 ; 17!C19
+"part des infractions associées, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2022",24.5892,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!E135 ; 17!B135
+"part des infractions associées, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",31.0897,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!E136 ; 17!B136
+"part des infractions associées, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",43.535,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,17!E135 ; 17!B135
+"part des condamnations à infractions multiples, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2022",30.0317,part : 100 × premier / (premier + second),Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!D135 ; 17!C135
+"part des condamnations à infractions multiples, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",31.265,part : 100 × premier / (premier + second),Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!D136 ; 17!C136
+"part des condamnations à infractions multiples, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",34.4118,part : 100 × premier / (premier + second),Condamnations_en_2024_en_ligne.xlsx,17!D135 ; 17!C135
+"part des infractions associées, Atteinte sexuelle sur mineur sans circonstance aggravante, 2022",21.3178,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!E134 ; 17!B134
+"part des infractions associées, Atteinte sexuelle sur mineur sans circonstance aggravante, 2023",20.3463,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!E135 ; 17!B135
+"part des infractions associées, Atteinte sexuelle sur mineur sans circonstance aggravante, 2024",25.4125,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,17!E134 ; 17!B134
+"part des condamnations à infractions multiples, Atteinte sexuelle sur mineur sans circonstance aggravante, 2022",26.1084,part : 100 × premier / (premier + second),Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!D134 ; 17!C134
+"part des condamnations à infractions multiples, Atteinte sexuelle sur mineur sans circonstance aggravante, 2023",26.087,part : 100 × premier / (premier + second),Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!D135 ; 17!C135
+"part des condamnations à infractions multiples, Atteinte sexuelle sur mineur sans circonstance aggravante, 2024",30.9735,part : 100 × premier / (premier + second),Condamnations_en_2024_en_ligne.xlsx,17!D134 ; 17!C134
+"part des infractions associées, Autres atteintes aux moeurs sur mineurs, 2022",58.0818,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!E136 ; 17!B136
+"part des infractions associées, Autres atteintes aux moeurs sur mineurs, 2023",57.8961,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!E137 ; 17!B137
+"part des infractions associées, Autres atteintes aux moeurs sur mineurs, 2024",61.0862,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,17!E136 ; 17!B136
+"part des condamnations à infractions multiples, Autres atteintes aux moeurs sur mineurs, 2022",58.2773,part : 100 × premier / (premier + second),Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!D136 ; 17!C136
+"part des condamnations à infractions multiples, Autres atteintes aux moeurs sur mineurs, 2023",56.5991,part : 100 × premier / (premier + second),Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!D137 ; 17!C137
+"part des condamnations à infractions multiples, Autres atteintes aux moeurs sur mineurs, 2024",57.7473,part : 100 × premier / (premier + second),Condamnations_en_2024_en_ligne.xlsx,17!D136 ; 17!C136
+"part des infractions associées, Total, 2022",38.4434,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!E4 ; 17!B4
+"part des infractions associées, Total, 2023",38.9641,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!E4 ; 17!B4
+"part des infractions associées, Total, 2024",39.7586,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,17!E4 ; 17!B4
+"part des condamnations à infractions multiples, Total, 2022",35.4154,part : 100 × premier / (premier + second),Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,17!D4 ; 17!C4
+"part des condamnations à infractions multiples, Total, 2023",36.1062,part : 100 × premier / (premier + second),Condamnations_en_2023P_en_ligne_corr_DP.xlsx,17!D4 ; 17!C4
+"part des condamnations à infractions multiples, Total, 2024",36.7234,part : 100 × premier / (premier + second),Condamnations_en_2024_en_ligne.xlsx,17!D4 ; 17!C4
+"condamnations, autres atteintes aux mœurs, 2024",1820.0,publié,Condamnations_en_2024_en_ligne.xlsx,1!B136
+"infractions sanctionnées, autres atteintes aux mœurs, 2024",4677.0,publié,Condamnations_en_2024_en_ligne.xlsx,17!B136
+"délai faits-condamnation, Viol sur mineurs de moins de 15 ans, 2022",97.4,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B19
+"délai faits-condamnation, Viol sur mineurs de moins de 15 ans, 2023",104.1,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B19
+"délai faits-condamnation, Viol sur mineurs de moins de 15 ans, 2024",99.5,publié,Condamnations_en_2024_en_ligne.xlsx,4!B19
+"délai faits-condamnation, Viol par ascendant ou personne ayant autorité, 2022",123.0,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B20
+"délai faits-condamnation, Viol par ascendant ou personne ayant autorité, 2023",104.6,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B20
+"délai faits-condamnation, Viol par ascendant ou personne ayant autorité, 2024",106.5,publié,Condamnations_en_2024_en_ligne.xlsx,4!B20
+"délai faits-condamnation, Viol simple et autres, 2022",59.8,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B21
+"délai faits-condamnation, Viol simple et autres, 2023",57.1,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B21
+"délai faits-condamnation, Viol simple et autres, 2024",55.5,publié,Condamnations_en_2024_en_ligne.xlsx,4!B21
+"délai faits-condamnation, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2022",70.1,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B135
+"délai faits-condamnation, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",72.4,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B136
+"délai faits-condamnation, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",79.8,publié,Condamnations_en_2024_en_ligne.xlsx,4!B135
+"délai faits-condamnation, Agression sexuelle par ascendant ou personne ayant autorité, 2022",62.3,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B137
+"délai faits-condamnation, Agression sexuelle par ascendant ou personne ayant autorité, 2023",60.2,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B138
+"délai faits-condamnation, Agression sexuelle par ascendant ou personne ayant autorité, 2024",62.0,publié,Condamnations_en_2024_en_ligne.xlsx,4!B137
+"délai faits-condamnation, Agression sexuelle, 2022",23.1,publié,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,4!B132
+"délai faits-condamnation, Agression sexuelle, 2023",25.1,publié,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,4!B133
+"délai faits-condamnation, Agression sexuelle, 2024",25.0,publié,Condamnations_en_2024_en_ligne.xlsx,4!B132
+"confiscations pour 100 condamnations, Autres atteintes aux moeurs sur mineurs, 2022",44.6164,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,20!I137 ; 1!B136
+"confiscations pour 100 condamnations, Autres atteintes aux moeurs sur mineurs, 2023",45.3653,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,20!I137 ; 1!B137
+"confiscations pour 100 condamnations, Autres atteintes aux moeurs sur mineurs, 2024",44.1209,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,20!I136 ; 1!B136
+"confiscations pour 100 condamnations, Atteinte sexuelle sur mineur sans circonstance aggravante, 2022",21.6749,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,20!I135 ; 1!B134
+"confiscations pour 100 condamnations, Atteinte sexuelle sur mineur sans circonstance aggravante, 2023",23.913,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,20!I135 ; 1!B135
+"confiscations pour 100 condamnations, Atteinte sexuelle sur mineur sans circonstance aggravante, 2024",16.8142,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,20!I134 ; 1!B134
+"confiscations pour 100 condamnations, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2022",19.0571,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,20!I136 ; 1!B135
+"confiscations pour 100 condamnations, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2023",16.6934,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,20!I136 ; 1!B136
+"confiscations pour 100 condamnations, Atteinte ou agression sexuelle sur mineur avec circonstances aggravantes, 2024",13.8235,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,20!I135 ; 1!B135
+"confiscations pour 100 condamnations, Agression sexuelle, 2022",10.6433,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,20!I133 ; 1!B132
+"confiscations pour 100 condamnations, Agression sexuelle, 2023",10.8775,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,20!I133 ; 1!B133
+"confiscations pour 100 condamnations, Agression sexuelle, 2024",9.6662,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,20!I132 ; 1!B132
+"confiscations pour 100 condamnations, Proxénétisme aggravé, 2022",67.784,part : 100 × premier / second,Condamnations_2022P_en_ligne_vf_corr_DP.xlsx,20!I132 ; 1!B131
+"confiscations pour 100 condamnations, Proxénétisme aggravé, 2023",66.0305,part : 100 × premier / second,Condamnations_en_2023P_en_ligne_corr_DP.xlsx,20!I132 ; 1!B132
+"confiscations pour 100 condamnations, Proxénétisme aggravé, 2024",74.1042,part : 100 × premier / second,Condamnations_en_2024_en_ligne.xlsx,20!I131 ; 1!B131
