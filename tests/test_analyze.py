@@ -31,8 +31,13 @@ def test_rapport_publie_a_jour(resultat):
         assert (dossier / chemin).exists()
 
 
+def test_resume_publie_a_jour(resultat):
+    publie = (RACINE / "reports" / "resume.md").read_text(encoding="utf-8")
+    assert publie == analyze.resumer(resultat[1])
+
+
 def test_vocabulaire_interdit(resultat):
-    texte = resultat[0].lower()
+    texte = (resultat[0] + analyze.resumer(resultat[1])).lower()
     for mot in ("laxis", "sévérité", "sévère", "clémen", "différence de traitement",
                 "pédocriminalité", "impunité", "grâce à la loi"):
         assert mot not in texte

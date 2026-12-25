@@ -1,7 +1,8 @@
 """Analyse descriptive provisoire : figures, rapport et table des chiffres cités.
 
 Usage : python -m src.analyze
-Lit data/final/ ; écrit reports/rapport.md, reports/figures/ et reports/chiffres.csv.
+Lit data/final/ ; écrit reports/rapport.md, reports/resume.md,
+reports/figures/ et reports/chiffres.csv.
 
 Chaque nombre du rapport passe par `Base`, qui note sa cellule d'origine. Les seuls calculs
 sont des parts et des évolutions à l'intérieur d'un même fichier. Une phrase qui dépend d'un
@@ -531,6 +532,77 @@ ESSENTIEL = """- **Enregistrement** : les victimes mineures de violences sexuell
 - **Limite principale** : aucune source réunie ici ne permet de comparer victimes mineures et victimes majeures pour les condamnations."""
 
 
+def resumer(chiffres: list[dict]) -> str:
+    """Version courte. N'utilise que des chiffres déjà cités, donc déjà tracés."""
+    c = {l["usage"]: l["valeur"] for l in chiffres}
+    sexuelles = "Violences sexuelles"
+    part = c[f"part des mineurs parmi les victimes, {sexuelles}, 2025"]
+    victimes = c[f"victime, {sexuelles}, victime mineur, 2025"]
+    hausse, hausse_majeurs = (c[f"évolution 2016-2025, {sexuelles}, victime {age}"]
+                              for age in ("mineur", "majeur"))
+    non_p = c["part non poursuivable, mis en cause majeurs"]
+    insuffisant = [c[f"Infostat 205, F5!{col}7"] for col in "BC"]
+    viol, agression = c["Infostat 205, F7!E5"], c["Infostat 205, F7!F5"]
+    delai = c["tableau 4, duree_moyenne_procedure, Viol, moins de 15 ans, 2024"]
+    delai_simple = c["tableau 4, duree_moyenne_procedure, Viol simple et autres, 2024"]
+    juges = c["part des juridictions pour mineurs, Viol, moins de 15 ans, toutes, 2024"]
+    verifier(55 < part < 60, "près de 6 victimes sur 10 sont mineures")
+    verifier(abs(hausse - hausse_majeurs) < 5, "hausse presque identique chez les majeurs")
+    verifier(60 < non_p < 66.7, "plus de 6 mis en cause sur 10 non poursuivables")
+    verifier(all(73 < x < 77 for x in insuffisant), "environ trois fois sur quatre")
+    verifier(96 <= delai < 102, "plus de 8 ans")
+    verifier(31 < juges < 35, "environ une condamnation sur trois")
+    return f"""# Violences sexuelles sur mineurs : 7 chiffres clés
+
+> **Provisoire** : catégories non relues par un pénaliste, chiffres non vérifiés à la main. Chaque chiffre est à citer avec son explication. Détails : [rapport complet](rapport.md).
+
+## {n(part, 1)} %
+**des victimes de violences sexuelles enregistrées en 2025 sont mineures.**
+
+Près de 6 sur 10, soit {n(victimes)} mineurs enregistrés par la police et la gendarmerie. Les faits jamais signalés n'y figurent pas.
+
+## +{n(hausse)} %
+**de victimes mineures enregistrées entre 2016 et 2025.**
+
+La hausse est presque la même pour les victimes majeures (+{n(hausse_majeurs)} %). On ne sait pas si les faits augmentent, s'ils sont davantage signalés, ou les deux.
+
+## {n(non_p, 1)} %
+**des majeurs mis en cause pour viol ou agression sexuelle sur mineur sont classés « non poursuivables » (2017-2024).**
+
+Environ trois fois sur quatre, le motif est une infraction « insuffisamment caractérisée » : les éléments réunis ne suffisent pas pour poursuivre. Cela ne prouve ni que les faits ont eu lieu, ni qu'ils n'ont pas eu lieu.
+
+## {n(viol, 1)} % contre {n(agression, 1)} %
+**de peines entièrement fermes pour les majeurs condamnés : viol sur mineur, puis agression sexuelle sur mineur (2017-2023).**
+
+Le viol est un crime, l'agression sexuelle un délit : la loi ne prévoit pas les mêmes peines. Le second chiffre ne veut pas dire que les autres condamnés échappent tous à la prison : une partie reçoit une peine mixte, ferme et avec sursis.
+
+## Plus de 8 ans
+**en moyenne entre les faits et la condamnation, pour un viol sur mineur de moins de 15 ans (2024).**
+
+Exactement {n(delai, 1)} mois, contre {n(delai_simple, 1)} pour les viols « simples et autres ». Ce délai comprend le temps écoulé avant le signalement : il ne mesure pas la seule durée de la justice.
+
+## 1 sur 3
+**des condamnations pour viol sur mineur de moins de 15 ans est prononcée par une juridiction pour mineurs (2024).**
+
+Exactement {n(juges, 1)} %. Dans ces affaires, l'auteur est le plus souvent lui-même mineur au moment des faits. D'autres règles de peine s'appliquent, ce qui change fortement les moyennes.
+
+## 0
+**chiffre isolé, dans les sources réunies, sur la pédopornographie, la corruption de mineur ou le proxénétisme de mineurs.**
+
+Ces infractions sont fondues dans des catégories plus larges. Leur traitement pénal ne peut donc pas être suivi : voir les [lacunes de l'open data](../docs/lacunes.md).
+
+---
+
+## À ne pas en conclure
+
+- **« X % des plaintes finissent en condamnation »** : les sources ne suivent pas les mêmes personnes. Ce taux n'est pas calculable.
+- **« Les victimes mineures sont moins bien défendues que les majeures »**, ou l'inverse : les condamnations ne permettent pas cette comparaison.
+- **« Les condamnations pour viol ont bondi en 2024 »** : la hausse entre les éditions 2023 et 2024 est inexpliquée.
+
+Sources : SSMSI (victimes enregistrées, 2016-2025) ; ministère de la justice, Infostat Justice n° 205 corrigé et condamnations 2024 (provisoires, 22 % des données estimées). Origine de chaque chiffre : `chiffres.csv`.
+"""
+
+
 def analyser(faits: pl.DataFrame) -> tuple[str, list[dict]]:
     base = Base(faits)
     corps = [f(base, faits) for f in (enregistrement, orientation, condamnations, peines, durees)]
@@ -547,6 +619,7 @@ def analyser(faits: pl.DataFrame) -> tuple[str, list[dict]]:
 def main() -> int:
     rapport, chiffres = analyser(pl.read_parquet(FINAL / "faits.parquet"))
     (REPORTS / "rapport.md").write_text(rapport, encoding="utf-8")
+    (REPORTS / "resume.md").write_text(resumer(chiffres), encoding="utf-8")
     with (REPORTS / "chiffres.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, list(chiffres[0]), lineterminator="\n")
         w.writeheader()
